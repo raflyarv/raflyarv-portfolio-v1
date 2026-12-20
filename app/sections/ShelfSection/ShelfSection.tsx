@@ -17,7 +17,7 @@ const statusStyle = (status: ShelfStatus): string => {
   switch (status) {
     case "Currently Reading":
     case "Watching":
-      return "border-[--foreground]/60 bg-[--foreground]/15 text-[--foreground]";
+      return "border-foreground/60 bg-foreground/15 text-foreground";
     case "All-Time Favorite":
       return "border-purple-300/40 bg-purple-400/15 text-purple-100";
     default:
@@ -45,7 +45,7 @@ export default function ShelfSection() {
           <div className="text-xs">
             <HtmlTag name="log" attr='type="books-scifi"' />
           </div>
-          <p className="font-sans text-sm text-[--text-secondary] leading-relaxed max-w-2xl">
+          <p className="font-sans text-sm text-copy-secondary leading-relaxed max-w-2xl">
             Beyond code and pipelines, books and science fiction are where I
             recharge and imagine new systems. Tap any entry to read my note.
           </p>
@@ -61,15 +61,15 @@ export default function ShelfSection() {
                   onClick={() => setFilter(tab)}
                   className={`relative px-3 py-1 rounded-md text-xs border transition-colors ${
                     isActive
-                      ? "text-[--space-deep] border-[--foreground] font-bold"
-                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-[--darkerBackground]/60"
+                      ? "text-space-deep border-foreground font-bold"
+                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-surface-deep/60"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="shelf-filter-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-md bg-[--foreground] -z-10"
+                      className="absolute inset-0 rounded-md bg-foreground -z-10"
                     />
                   )}
                   <span className="relative z-10">{tab}</span>
@@ -94,8 +94,8 @@ export default function ShelfSection() {
                   transition={{ duration: 0.22 }}
                   className={`rounded-lg border transition-colors duration-200 backdrop-blur-md overflow-hidden ${
                     isExpanded
-                      ? "border-[--foreground]/50 bg-white/[0.07]"
-                      : "border-white/10 bg-[--darkerBackground]/65 hover:border-white/25 hover:bg-white/[0.05]"
+                      ? "border-foreground/50 bg-white/[0.07]"
+                      : "border-white/10 bg-surface-deep/65 hover:border-white/25 hover:bg-white/5"
                   }`}
                 >
                   <button
@@ -104,7 +104,7 @@ export default function ShelfSection() {
                       setExpandedId(isExpanded ? null : item.id)
                     }
                     aria-expanded={isExpanded}
-                    className="w-full text-left p-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-[--foreground]"
+                    className="w-full text-left p-4 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground"
                   >
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <span
@@ -129,7 +129,7 @@ export default function ShelfSection() {
                         </p>
                       </div>
                       <ChevronDownIcon
-                        className={`size-4 text-[--foreground]/80 shrink-0 mt-1 transition-transform duration-200 ${
+                        className={`size-4 text-foreground/80 shrink-0 mt-1 transition-transform duration-200 ${
                           isExpanded ? "rotate-180" : ""
                         }`}
                       />
@@ -139,7 +139,7 @@ export default function ShelfSection() {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] px-2 py-0.5 rounded bg-[--space-deep]/70 border border-white/10 text-white/65"
+                          className="text-[10px] px-2 py-0.5 rounded-sm bg-space-deep/70 border border-white/10 text-white/65"
                         >
                           #{tag}
                         </span>
@@ -157,7 +157,7 @@ export default function ShelfSection() {
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-4 pt-2 border-t border-white/10">
-                          <p className="text-xs font-sans text-[--text-secondary] leading-relaxed italic">
+                          <p className="text-xs font-sans text-copy-secondary leading-relaxed italic">
                             &ldquo;{item.note}&rdquo;
                           </p>
                         </div>

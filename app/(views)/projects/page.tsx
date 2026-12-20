@@ -24,11 +24,11 @@ export default function ProjectArchive() {
   }, [filter]);
 
   return (
-    <main className="max-w-[74rem] relative mx-auto py-8 px-6 lg:px-8">
-      <div className="w-full flex items-center justify-between sticky top-0 bg-[--space-deep]/75 backdrop-blur-md py-4 px-4 rounded-lg border border-white/10 mb-8 z-20">
+    <main className="max-w-296 relative mx-auto py-8 px-6 lg:px-8">
+      <div className="w-full flex items-center justify-between sticky top-0 bg-space-deep/75 backdrop-blur-md py-4 px-4 rounded-lg border border-white/10 mb-8 z-20">
         <Link
           href="/"
-          className="group inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-[--foreground] transition-colors"
+          className="group inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-foreground transition-colors"
         >
           <ChevronLeftIcon className="size-5 group-hover:-translate-x-0.5 transition-transform" />
           <span>Back to Orbit</span>
@@ -36,7 +36,7 @@ export default function ProjectArchive() {
 
         <h1 className="text-center text-base sm:text-xl font-bold text-white">
           _
-          <span className="text-[--space-deep] bg-[--foreground] px-2 py-0.5 rounded-sm">
+          <span className="text-space-deep bg-foreground px-2 py-0.5 rounded-xs">
             Project Archive
           </span>
           |
@@ -50,7 +50,7 @@ export default function ProjectArchive() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <p className="text-xs lg:text-sm text-white/85 font-sans max-w-xl leading-relaxed">
           Past projects and explorations I&apos;ve shipped across{" "}
-          <span className="text-[--foreground] font-medium">
+          <span className="text-foreground font-medium">
             research collaborations, internships, bootcamps, and university
             courses.
           </span>
@@ -66,15 +66,15 @@ export default function ProjectArchive() {
                 onClick={() => setFilter(item)}
                 className={`relative px-3 py-1 rounded-md text-xs border transition-colors ${
                   isActive
-                    ? "text-[--space-deep] border-[--foreground] font-bold"
-                    : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-[--darkerBackground]/60"
+                    ? "text-space-deep border-foreground font-bold"
+                    : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-surface-deep/60"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="archive-filter-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-md bg-[--foreground] -z-10"
+                    className="absolute inset-0 rounded-md bg-foreground -z-10"
                   />
                 )}
                 <span className="relative z-10">{item}</span>

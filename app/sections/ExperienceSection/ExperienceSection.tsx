@@ -75,12 +75,12 @@ export default function ExperienceSection() {
 
       <div className="px-6 lg:px-8">
         {/* Interactive Career Orbit Strip */}
-        <div className="mb-6 rounded-lg border border-white/10 bg-[--darkerBackground]/65 backdrop-blur-md p-4">
+        <div className="mb-6 rounded-lg border border-white/10 bg-surface-deep/65 backdrop-blur-md p-4">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
             <span className="text-[11px] text-white/60">
               <HtmlTag name="orbit" attr='select="phase"' />
             </span>
-            <span className="text-[10px] text-[--foreground]/80 tracking-wider">
+            <span className="text-[10px] text-foreground/80 tracking-wider">
               {currentNode.span}
             </span>
           </div>
@@ -98,15 +98,15 @@ export default function ExperienceSection() {
                   }}
                   className={`relative px-3 py-1.5 rounded-md text-xs transition-colors duration-200 border ${
                     isActive
-                      ? "text-[--space-deep] border-[--foreground] font-bold"
-                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-[--space-deep]/40"
+                      ? "text-space-deep border-foreground font-bold"
+                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-space-deep/40"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="orbit-phase-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-md bg-[--foreground] -z-10"
+                      className="absolute inset-0 rounded-md bg-foreground -z-10"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5">
@@ -171,7 +171,7 @@ export default function ExperienceSection() {
             </p>
             <ArrowUpRightIcon className="size-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white transition-all duration-300" />
           </Link>
-          <span className="h-px w-[28%] lg:w-[55%] bg-[--foreground]/60 transition-all duration-300 group-hover:bg-white group-hover:lg:w-[68%]" />
+          <span className="h-px w-[28%] lg:w-[55%] bg-foreground/60 transition-all duration-300 group-hover:bg-white lg:group-hover:w-[68%]" />
         </div>
       </div>
     </div>

@@ -44,15 +44,15 @@ export default function ProjectSection() {
                   onClick={() => setSelectedCategory(filter)}
                   className={`relative px-3 py-1 rounded-md text-xs border transition-colors ${
                     isActive
-                      ? "text-[--space-deep] border-[--foreground] font-bold"
-                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-[--darkerBackground]/60"
+                      ? "text-space-deep border-foreground font-bold"
+                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-surface-deep/60"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="project-filter-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-md bg-[--foreground] -z-10"
+                      className="absolute inset-0 rounded-md bg-foreground -z-10"
                     />
                   )}
                   <span className="relative z-10">{filter}</span>
@@ -84,7 +84,7 @@ export default function ProjectSection() {
             </p>
             <ArrowUpRightIcon className="size-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white transition-all duration-300" />
           </Link>
-          <span className="h-px w-[24%] lg:w-[50%] bg-[--foreground]/60 transition-all duration-300 group-hover:bg-white group-hover:lg:w-[64%]" />
+          <span className="h-px w-[24%] lg:w-[50%] bg-foreground/60 transition-all duration-300 group-hover:bg-white lg:group-hover:w-[64%]" />
         </div>
       </div>
     </div>

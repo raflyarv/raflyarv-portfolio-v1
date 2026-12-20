@@ -70,7 +70,7 @@ export default function ExperienceCard({
       transition={{ duration: 0.25 }}
       className={`relative w-full ${
         isLinkedNext ? "mb-1" : "mb-4"
-      } flex flex-col lg:flex-row justify-between items-start lg:p-5 p-4 rounded-lg border border-transparent hover:border-white/10 transition-colors duration-200 backdrop-blur-md hover:bg-white/[0.06] hover:shadow-lg`}
+      } flex flex-col lg:flex-row justify-between items-start lg:p-5 p-4 rounded-lg border border-transparent hover:border-white/10 transition-colors duration-200 backdrop-blur-md hover:bg-white/6 hover:shadow-lg`}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
     >
@@ -82,19 +82,19 @@ export default function ExperienceCard({
         >
           <div
             className={`w-px ${
-              isLinkedPrev ? "h-6 bg-[--foreground]/45" : "h-6 bg-transparent"
+              isLinkedPrev ? "h-6 bg-foreground/45" : "h-6 bg-transparent"
             }`}
           />
           <div
             className={`w-2 h-2 rounded-full shrink-0 ${
               isCurrent
-                ? "bg-[--foreground] ring-4 ring-[--foreground]/20"
-                : "bg-[--foreground]/60"
+                ? "bg-foreground ring-4 ring-foreground/20"
+                : "bg-foreground/60"
             }`}
           />
           <div
             className={`w-px flex-1 ${
-              isLinkedNext ? "bg-[--foreground]/45" : "bg-transparent"
+              isLinkedNext ? "bg-foreground/45" : "bg-transparent"
             }`}
           />
         </div>
@@ -106,18 +106,18 @@ export default function ExperienceCard({
           isLinkedNext || isLinkedPrev ? "lg:pl-3" : ""
         }`}
       >
-        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-[--foreground] text-[--space-deep] text-[11px] font-bold">
+        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xs bg-foreground text-space-deep text-[11px] font-bold">
           {isCurrent && (
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[--space-deep] opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[--space-deep]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-space-deep opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-space-deep" />
             </span>
           )}
           <span>{formattedPeriod}</span>
         </div>
 
         {experience.programGroup && (
-          <p className="mt-2 text-[10px] tracking-wider uppercase text-[--foreground]/80">
+          <p className="mt-2 text-[10px] tracking-wider uppercase text-foreground/80">
             {isCurrent ? "↑ Continuation · CIPTA" : "Foundation · CIPTA"}
           </p>
         )}
@@ -127,7 +127,7 @@ export default function ExperienceCard({
             {experience.domainTags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] px-1.5 py-0.5 rounded border border-white/10 text-white/60 bg-[--space-deep]/40"
+                className="text-[10px] px-1.5 py-0.5 rounded-sm border border-white/10 text-white/60 bg-space-deep/40"
               >
                 {tag}
               </span>
@@ -141,7 +141,7 @@ export default function ExperienceCard({
         <div className="flex items-start flex-wrap">
           <h3 className="mb-1.5 text-base lg:text-lg font-sans font-bold text-white leading-snug">
             {experience.position}{" "}
-            <span className="inline-flex group/link relative text-[--foreground]">
+            <span className="inline-flex group/link relative text-foreground">
               {experience.companyWebsite ? (
                 <Link
                   className="inline-flex items-center relative"
@@ -150,7 +150,7 @@ export default function ExperienceCard({
                   rel="noopener noreferrer"
                 >
                   @ {experience.company}
-                  <span className="absolute bottom-0 left-0 h-0.5 bg-[--foreground] w-0 transition-all duration-300 group-hover/link:w-full" />
+                  <span className="absolute bottom-0 left-0 h-0.5 bg-foreground w-0 transition-all duration-300 group-hover/link:w-full" />
                   <ArrowUpRightIcon className="size-4 ml-0.5 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform duration-200" />
                 </Link>
               ) : (
@@ -160,7 +160,7 @@ export default function ExperienceCard({
           </h3>
         </div>
 
-        <p className="mb-3.5 text-sm font-sans leading-relaxed text-[--text-secondary]">
+        <p className="mb-3.5 text-sm font-sans leading-relaxed text-copy-secondary">
           {experience.description}
         </p>
 
@@ -168,7 +168,7 @@ export default function ExperienceCard({
           {experience.builtWith.map((tech) => (
             <span
               key={tech}
-              className="bg-[--darkerBackground]/90 border border-white/10 text-white/85 px-2.5 py-1 rounded-md text-[11px] font-mono"
+              className="bg-surface-deep/90 border border-white/10 text-white/85 px-2.5 py-1 rounded-md text-[11px] font-mono"
             >
               {tech}
             </span>

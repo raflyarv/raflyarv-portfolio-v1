@@ -1,6 +1,21 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #332941;
+  --color-foreground: #f8e559;
+  --color-space-deep: #21192e;
+  --color-surface-deep: #271d37;
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+  --color-copy-primary: rgba(255, 255, 255, 0.96);
+  --color-copy-secondary: rgba(255, 255, 255, 0.78);
+  --color-copy-muted: rgba(255, 255, 255, 0.5);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-martian-mono), "RobotoMono", monospace;
+  --font-custom: "RobotoMono", monospace;
+
+  --background-image-radial: radial-gradient(var(--tw-gradient-stops));
+}
 
 @font-face {
   font-family: "RobotoMono";
@@ -10,29 +25,12 @@
   font-display: swap;
 }
 
-:root {
-  --background: #332941;
-  --space-deep: #21192e;
-  --foreground: #f8e559;
-
-  --darkerBackground: #271d37;
-  --plainBackground: rgba(255, 255, 255, 0.12);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-
-  --text-primary: rgba(255, 255, 255, 0.96);
-  --text-secondary: rgba(255, 255, 255, 0.78);
-  --text-muted: rgba(255, 255, 255, 0.5);
-
-  --tag-bracket: rgba(255, 255, 255, 0.36);
-  --tag-name: #f87171;
-}
-
 html {
-  background-color: var(--space-deep);
+  background-color: var(--color-space-deep);
 }
 
 body {
-  color: var(--foreground);
+  color: var(--color-foreground);
   background: radial-gradient(
       ellipse 80% 50% at 15% 10%,
       rgba(92, 68, 128, 0.38),
@@ -43,15 +41,20 @@ body {
       rgba(248, 229, 89, 0.05),
       transparent 60%
     ),
-    linear-gradient(160deg, var(--background) 0%, #2b2138 55%, var(--space-deep) 100%);
+    linear-gradient(
+      160deg,
+      var(--color-background) 0%,
+      #2b2138 55%,
+      var(--color-space-deep) 100%
+    );
   background-attachment: fixed;
   font-family: var(--font-martian-mono), monospace;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--space-deep);
+  background: var(--color-foreground);
+  color: var(--color-space-deep);
 }
 
 /* Custom subtle cosmic scrollbar */
@@ -60,7 +63,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--space-deep);
+  background: var(--color-space-deep);
 }
 
 ::-webkit-scrollbar-thumb {

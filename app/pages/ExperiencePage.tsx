@@ -190,17 +190,17 @@ const ExperiencePage = () => {
   );
 
   return (
-    <div className="flex w-[100%] h-[100%] px-5 items-center justify-center">
+    <div className="flex w-full h-full px-5 items-center justify-center">
       <div className="flex h-full">
-        <h1 className="text-lg text-[--foreground] text-center bg-[--background] [writing-mode:vertical-rl] rotate-180 h-full px-2">
+        <h1 className="text-lg text-foreground text-center bg-background [writing-mode:vertical-rl] rotate-180 h-full px-2">
           Professional
         </h1>
         {selectedExperience.experienceCtg === "Teaching & Research" && (
           <div className="flex h-full -ml-5">
-            <h1 className="text-lg text-[--background] text-center bg-[--foreground] [writing-mode:vertical-rl] rotate-180 h-full px-2">
+            <h1 className="text-lg text-background text-center bg-foreground [writing-mode:vertical-rl] rotate-180 h-full px-2">
               Teaching & Research
             </h1>
-            <h1 className="text-xs text-[--foreground] text-center bg-[--background] [writing-mode:vertical-rl] rotate-180 skew-x-3 h-fit px-2 py-3 -ml-3 mt-20">
+            <h1 className="text-xs text-foreground text-center bg-background [writing-mode:vertical-rl] rotate-180 skew-x-3 h-fit px-2 py-3 -ml-3 mt-20">
               My University Year ;-)
             </h1>
           </div>
@@ -209,7 +209,7 @@ const ExperiencePage = () => {
 
       <div>
         <ChevronLeftIcon
-          className="size-10 text-[--background] cursor-pointer"
+          className="size-10 text-background cursor-pointer"
           onClick={() => {
             setCurrentExperience((prev) =>
               prev > ExperienceItems.length - 1
@@ -223,16 +223,16 @@ const ExperiencePage = () => {
       <div className="w-full flex items-start justify-center gap-x-10">
         <div className="flex flex-col gap-y-5 max-w-[450px]">
           <div className={`flex justify-between`}>
-            <div className={`text-[--background] ${inter.className}`}>
+            <div className={`text-background ${inter.className}`}>
               <h3 className="font-bold text-xl"> {selectedExperience.role} </h3>
               <h5 className="text-md"> {selectedExperience.company} </h5>
             </div>
 
             <div className="flex flex-col justify-start items-end text-sm">
-              <p className="bg-[--background] text-[--foreground] px-2 py-1">
+              <p className="bg-background text-foreground px-2 py-1">
                 {formattedPeriod}
               </p>
-              <p className="bg-[--foreground] text-[--background] px-2 py-1 font-semibold">
+              <p className="bg-foreground text-background px-2 py-1 font-semibold">
                 {selectedExperience.employmentType}
               </p>
             </div>
@@ -243,7 +243,7 @@ const ExperiencePage = () => {
           </div>
 
           <div className="flex flex-col gap-y-1">
-            <p className="text-[--background] font-semibold text-sm">
+            <p className="text-background font-semibold text-sm">
               {" "}
               Tech Stack{" "}
             </p>
@@ -253,7 +253,7 @@ const ExperiencePage = () => {
                   key={`tech-${i}`}
                   className="w-fit bg-white bg-opacity-70 text-white px-4 py-1 rounded-xl"
                 >
-                  <p className="text-xs text-[--background]"> {tech} </p>
+                  <p className="text-xs text-background"> {tech} </p>
                 </div>
               ))}
             </div>
@@ -267,7 +267,7 @@ const ExperiencePage = () => {
 
       <div>
         <ChevronRightIcon
-          className="size-10 text-[--background] cursor-pointer"
+          className="size-10 text-background cursor-pointer"
           onClick={() => {
             setCurrentExperience((prev) =>
               prev < ExperienceItems.length - 1 ? prev + 1 : 0

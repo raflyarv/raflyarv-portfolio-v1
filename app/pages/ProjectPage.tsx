@@ -83,7 +83,7 @@ const ProjectPage = () => {
         style={{
           backgroundImage: `radial-gradient(${selectedProject.colors.gradient})`,
         }}
-        className={`absolute w-[100%] h-[100%] rounded-3xl -z-20 blur-sm transition-all duration-500`}
+        className={`absolute w-full h-full rounded-3xl -z-20 blur-xs transition-all duration-500`}
       ></div>
       <div className="flex flex-col gap-x-5 px-5 justify-start items-center">
         <div className="flex flex-col mb-5">
@@ -138,7 +138,7 @@ const ProjectPage = () => {
             </p>
           </div>
 
-          <div className="relative w-[100%] h-[50vh]">
+          <div className="relative w-full h-[50vh]">
             <Image
               fill
               src="/thumbnails/projects/VicaraHighlight.png"

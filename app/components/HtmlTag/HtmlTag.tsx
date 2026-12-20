@@ -23,7 +23,7 @@ export default function HtmlTag({
       {closing ? "</" : "<"}
       <span className="text-red-400/85">{name}</span>
       {!closing && attr ? (
-        <span className="text-[--foreground]/65"> {attr}</span>
+        <span className="text-foreground/65"> {attr}</span>
       ) : null}
       {selfClosing ? " />" : ">"}
     </span>

@@ -20,13 +20,13 @@ export default function ProjectsCard({ project }: ProjectProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.28 }}
-      className={`group w-full p-4 lg:p-5 items-center flex flex-col lg:flex-row lg:justify-between gap-6 mb-6 rounded-lg border border-white/10 bg-[--darkerBackground]/45 backdrop-blur-md hover:border-[--foreground]/40 hover:bg-white/[0.06] hover:shadow-lg transition-all duration-300 ${
+      className={`group w-full p-4 lg:p-5 items-center flex flex-col lg:flex-row lg:justify-between gap-6 mb-6 rounded-lg border border-white/10 bg-surface-deep/45 backdrop-blur-md hover:border-foreground/40 hover:bg-white/6 hover:shadow-lg transition-all duration-300 ${
         !isMobile ? "lg:flex-row-reverse" : ""
       }`}
     >
       {/* Thumbnail Container */}
       <div
-        className={`relative flex items-center justify-center rounded-md overflow-hidden bg-[--space-deep]/50 border border-white/5 p-3 shrink-0 ${
+        className={`relative flex items-center justify-center rounded-md overflow-hidden bg-space-deep/50 border border-white/5 p-3 shrink-0 ${
           isMobile ? "w-[70%] sm:w-[210px] lg:w-[28%]" : "w-full lg:w-[38%]"
         }`}
       >
@@ -47,24 +47,24 @@ export default function ProjectsCard({ project }: ProjectProps) {
             {`<!-- ${project.year} · ${project.device} -->`}
           </span>
           {project.highlightTag && (
-            <span className="text-[10px] px-2 py-0.5 rounded-full border border-[--foreground]/60 bg-[--foreground]/10 text-[--foreground] font-semibold">
+            <span className="text-[10px] px-2 py-0.5 rounded-full border border-foreground/60 bg-foreground/10 text-foreground font-semibold">
               ★ {project.highlightTag}
             </span>
           )}
         </div>
 
-        <h3 className="w-fit bg-[--foreground] text-[--space-deep] px-2.5 py-0.5 text-sm lg:text-base font-bold mb-1.5 rounded-sm">
+        <h3 className="w-fit bg-foreground text-space-deep px-2.5 py-0.5 text-sm lg:text-base font-bold mb-1.5 rounded-xs">
           {project.name}
         </h3>
 
         <div className="flex items-center mb-2.5 text-white/85">
-          <ArrowTurnDownRightIcon className="size-4 mr-1.5 text-[--foreground] shrink-0" />
+          <ArrowTurnDownRightIcon className="size-4 mr-1.5 text-foreground shrink-0" />
           <p className="text-xs lg:text-sm">
             {project.role}, {project.organization}
           </p>
         </div>
 
-        <p className="font-sans text-sm leading-relaxed text-[--text-secondary] mb-4">
+        <p className="font-sans text-sm leading-relaxed text-copy-secondary mb-4">
           {project.description}
         </p>
 
@@ -73,7 +73,7 @@ export default function ProjectsCard({ project }: ProjectProps) {
             {project.builtWith.map((tech) => (
               <span
                 key={tech}
-                className="inline-flex items-center rounded-md border border-white/10 bg-[--darkerBackground] py-1 px-2.5 text-[11px] text-[--text-secondary]"
+                className="inline-flex items-center rounded-md border border-white/10 bg-surface-deep py-1 px-2.5 text-[11px] text-copy-secondary"
               >
                 {tech}
               </span>
