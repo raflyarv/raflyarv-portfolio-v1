@@ -6,9 +6,11 @@ import MainFooter from "./MainFooter";
 import ARVModalDialog from "./ARVModalDialog";
 import VerticalSnapCarousel from "./VerticalSnapCarousel";
 import InformationPoints from "./InformationPoints";
+import StarfieldCanvas from "./StarfieldCanvas";
+import HtmlTag from "./HtmlTag";
+import CommandTerminal from "./CommandTerminal";
 
 import NavigationBar from "./_common/NavigationBar";
-
 
 export {
   ExperienceCard,
@@ -19,5 +21,8 @@ export {
   ARVModalDialog,
   VerticalSnapCarousel,
   InformationPoints,
-  NavigationBar
+  NavigationBar,
+  StarfieldCanvas,
+  HtmlTag,
+  CommandTerminal,
 };

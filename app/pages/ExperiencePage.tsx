@@ -1,26 +1,16 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/16/solid";
 import { InformationPoints, VerticalSnapCarousel } from "../components";
 import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import { useState } from "react";
-
-const interLocal = localFont({
-  src: "../static/fonts/Inter-VariableFont_opsz,wght.ttf",
-});
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  fallback: ["interLocal"],
 });
 
 interface SectionData {
   id: 0 | 1 | 2;
   contents: string[];
-}
-
-interface SectionDataProps {
-  section: SectionData[];
 }
 
 interface PeriodProps {
@@ -45,33 +35,6 @@ interface ExperienceDataProps {
   techStack: string[];
   images: ImageProps[];
 }
-
-const InformationItems: SectionData[] = [
-  {
-    id: 0,
-    contents: [
-      "Facilitated lab sessions and guided students in coding and debugging.",
-      "Facilitated lab sessions and guided students in coding and debugging.",
-      "Facilitated lab sessions and guided students in coding and debugging.",
-    ],
-  },
-  {
-    id: 1,
-    contents: [
-      "Facilitated lab sessions and guided students in coding and debugging.",
-      "Facilitated lab sessions and guided students in coding and debugging.",
-      "Facilitated lab sessions and guided students in coding and debugging.",
-    ],
-  },
-  {
-    id: 2,
-    contents: [
-      "Facilitated lab sessions and guided students in coding and debugging.",
-      "Facilitated lab sessions and guided students in coding and debugging.",
-      "Facilitated lab sessions and guided students in coding and debugging.",
-    ],
-  },
-];
 
 const ExperienceItems: ExperienceDataProps[] = [
   {
@@ -214,12 +177,6 @@ const formatPeriod = (start: string, end: string): string => {
   // Otherwise, show the full period
   return `${startMonth} ${startYear} - ${endMonth} ${endYear}`;
 };
-
-const images = [
-  "https://drive.google.com/uc?export=view&id=1jhDHi-UtutK8mQU3z6kPcHiXPz72oMDT",
-  "https://drive.google.com/uc?export=view&id=1WerjpGVVJ5nK4Iiw13r0lnJhfB9tpufS",
-  "https://drive.google.com/uc?export=view&id=1so3Bj_QKBcRPstgcVGCv68TFPCjJnGwR",
-];
 
 const ExperiencePage = () => {
   const [currentExperience, setCurrentExperience] = useState(0);

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Dialog,
   DialogBackdrop,
@@ -5,19 +7,9 @@ import {
   DialogTitle,
   Description,
 } from "@headlessui/react";
-import { Inter, Martian_Mono } from "next/font/google";
 import { Dispatch, SetStateAction } from "react";
 import Image from "next/image";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const mono = Martian_Mono({
-  subsets: ["latin"],
-  display: "swap",
-});
+import HtmlTag from "../HtmlTag";
 
 interface ARVModalDialogProps {
   isOpen: boolean;
@@ -37,50 +29,46 @@ export default function ARVModalDialog({
     >
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-[#332941]/75 backdrop-blur-sm transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[enter]:ease-out data-[leave]:duration-200 data-[leave]:ease-in"
+        className="fixed inset-0 bg-[#1a1226]/80 backdrop-blur-sm transition-opacity data-[closed]:opacity-0 data-[enter]:duration-300 data-[enter]:ease-out data-[leave]:duration-200 data-[leave]:ease-in"
       />
       <div className="fixed inset-0 flex w-screen items-center justify-center p-4">
         <DialogPanel
           transition
-          className={
-            "max-w-lg relative flex flex-col justify-center items-center transform overflow-hidden space-y-4 border border-[--foreground] bg-[--background]/70 backdrop-blur-lg rounded-md lg:p-12 p-8 transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[enter]:ease-out data-[leave]:duration-200 data-[leave]:ease-in"
-          }
+          className="max-w-lg relative flex flex-col justify-center items-center transform overflow-hidden space-y-4 border border-[--foreground]/70 bg-[--space-deep]/90 shadow-2xl backdrop-blur-xl rounded-lg lg:p-12 p-8 transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[enter]:ease-out data-[leave]:duration-200 data-[leave]:ease-in"
         >
-          <DialogTitle
-            className={`w-fit justify-center ml-8 flex items-center -my-12 ${inter.className}`}
-          >
-            <p className="text-lg font-semibold"> WHAT IS </p>
+          <span className="text-[11px] self-start">
+            <HtmlTag name="easter-egg" attr='sig="ARV"' />
+          </span>
+
+          <DialogTitle className="w-fit justify-center ml-8 flex items-center -my-12 font-sans">
+            <p className="text-lg font-semibold text-white">WHAT IS</p>
             <Image
-              src={"/arv-trademark.svg"}
+              src="/arv-trademark.svg"
               alt="RaflyARV"
               width={150}
               height={150}
               className="-ml-10"
             />
           </DialogTitle>
-          <Description
-            className={`${inter.className} text-center text-[--text-secondary] font-semibold text-sm lg:text-base`}
-          >
-            {" "}
+
+          <Description className="font-sans text-center text-[--text-secondary] font-normal leading-relaxed text-sm lg:text-base">
             ARV in{" "}
-            <span
-              className={`${mono.className} text-xs lg:text-sm font-normal`}
-            >
-              {" "}
+            <span className="font-mono text-xs lg:text-sm text-[--foreground]">
               raflyarv.com
             </span>{" "}
             is a creative twist on my pen name, an acronym for ARVIN, seamlessly
-            blending with my name, Rafly. By adding ARV, I’ve crafted a unique
-            branding signature that stands out—a personal touch reflecting my
-            contribution to a notable project.{" "}
+            blending with my name, Rafly. By adding ARV, I&apos;ve crafted a
+            unique signature that stays with every project I build—from web apps
+            and pipelines to mobile experiments.
           </Description>
-          <div className="flex">
+
+          <div className="flex pt-1">
             <button
-              className={`${inter.className} inline-flex items-center gap-2 rounded-md bg-[--darkerBackground] py-1.5 px-3 text-base font-semibold text-white backdrop-blur-md focus:outline-none hover:bg-[--foreground] hover:text-[--background] transition-all duration-200`}
+              type="button"
+              className="font-sans inline-flex items-center gap-2 rounded-md bg-[--darkerBackground] border border-white/15 py-1.5 px-4 text-sm font-semibold text-white focus:outline-none hover:bg-[--foreground] hover:text-[--space-deep] hover:border-[--foreground] transition-all duration-200"
               onClick={() => setIsOpen(false)}
             >
-              {" "}
-              Alrighty!{" "}
+              Alrighty!
             </button>
           </div>
         </DialogPanel>

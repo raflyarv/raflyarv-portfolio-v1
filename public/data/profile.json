@@ -1,0 +1,83 @@
+{
+  "greeting": "Hello World! I'm,",
+  "firstName": "Muhammad T",
+  "lastName": "Rafly",
+  "handle": "RaflyARV",
+  "statusBadge": "IN ORBIT · DEVOPS ENGINEER @ CIMB NIAGA (CIPTA)",
+  "roleHeadline": "Fullstack Developer · DevOps Engineer",
+  "roleSubline": "Web · Backend · Infrastructure · React Native Revival",
+  "coordinates": "JKT · 6.20°S 106.84°E",
+  "location": "Jakarta, Indonesia",
+  "bio": {
+    "introLead": "I'm a Fullstack Developer currently orbiting as a",
+    "introHighlightOne": "DevOps Engineer at CIMB Niaga under the CIPTA Program",
+    "introMiddle": "—a natural continuation after spending a full year (Jul 2025 – Jul 2026) as an",
+    "introHighlightTwo": "Application Developer",
+    "introEnd": "building and evolving enterprise software from the inside out.",
+    "secondParagraphLead": "Stepping into DevOps has let me stretch beyond front-end interfaces into backend architecture, CI/CD pipelines, and resilient systems. Alongside that, I'm actively",
+    "secondParagraphHighlight": "reviving my mobile engineering journey with React Native",
+    "secondParagraphEnd": "—picking up the thread I first started back in my university thesis.",
+    "thirdParagraph": "When I'm not shipping code or tuning pipelines, you'll usually find me deep inside a good book, drifting through space documentaries, or rewatching sci-fi worlds that make the future feel close."
+  },
+  "focusOrbit": [
+    {
+      "label": "CURRENT ORBIT",
+      "value": "DevOps Engineer",
+      "detail": "CIMB Niaga · CIPTA Program (Jul 2026 – Present)"
+    },
+    {
+      "label": "ENGINEERING SCOPE",
+      "value": "Fullstack + Infra",
+      "detail": "Frontend Web, Backend APIs, CI/CD & Containers"
+    },
+    {
+      "label": "REVIVAL ARC",
+      "value": "React Native",
+      "detail": "Continuing my university thesis mobile roots"
+    }
+  ],
+  "stackGroups": [
+    {
+      "domain": "Frontend",
+      "items": ["TypeScript", "React", "Next.js", "Tailwind CSS", "Framer Motion"]
+    },
+    {
+      "domain": "Backend",
+      "items": ["Node.js", "Express", "REST APIs", "MongoDB", "Oracle SQL"]
+    },
+    {
+      "domain": "DevOps & Infra",
+      "items": ["Docker / Podman", "OpenShift", "CI/CD Pipelines", "Linux", "GitLab CI"]
+    },
+    {
+      "domain": "Mobile (Revival)",
+      "items": ["React Native", "Expo", "TypeScript", "Cross-Platform UI"]
+    }
+  ],
+  "socials": [
+    {
+      "name": "github",
+      "href": "https://github.com/raflyarv",
+      "icon": "/socials/github.svg",
+      "label": "GitHub"
+    },
+    {
+      "name": "linkedin",
+      "href": "https://www.linkedin.com/in/raflytohir/",
+      "icon": "/socials/linkedin.svg",
+      "label": "LinkedIn"
+    },
+    {
+      "name": "instagram",
+      "href": "https://instagram.com/raflyarv",
+      "icon": "/socials/instagram.svg",
+      "label": "Instagram"
+    },
+    {
+      "name": "mail",
+      "href": "mailto:tohirraflyy28@gmail.com",
+      "icon": "/socials/mail.svg",
+      "label": "Email"
+    }
+  ]
+}

@@ -4,18 +4,12 @@ import {
   ArrowTurnDownRightIcon,
 } from "@heroicons/react/16/solid";
 import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import Image from "next/image";
 import { useState } from "react";
-
-const interLocal = localFont({
-  src: "../static/fonts/Inter-VariableFont_opsz,wght.ttf",
-});
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  fallback: ["interLocal"],
 });
 
 const projectData = [

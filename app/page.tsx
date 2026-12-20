@@ -2,257 +2,277 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Inter } from "next/font/google";
-import { ExperienceSection, ProjectSection } from "./sections";
-import { ARVModalDialog, MainFooter, StickySectionHeader } from "./components";
-import { useEffect, useState } from "react";
-import { CheckIcon } from "@heroicons/react/16/solid";
-import profilePic from "@/public/profile-pic/original.png";
+import { useCallback, useEffect, useState } from "react";
+import { CommandLineIcon } from "@heroicons/react/16/solid";
+import { motion } from "framer-motion";
+import {
+  AboutSection,
+  ExperienceSection,
+  ProjectSection,
+  ShelfSection,
+} from "./sections";
+import {
+  ARVModalDialog,
+  CommandTerminal,
+  HtmlTag,
+  MainFooter,
+} from "./components";
+import rawProfile from "@/public/data/profile.json";
+import { ProfileData } from "./types/portfolio";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-});
+const profile = rawProfile as ProfileData;
+
+interface NavItem {
+  id: string;
+  index: string;
+  label: string;
+  tag: string;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { id: "about-me", index: "01", label: "About Me", tag: "about" },
+  { id: "experience", index: "02", label: "Mission Log", tag: "experience" },
+  { id: "projects", index: "03", label: "Featured Projects", tag: "projects" },
+  { id: "shelf", index: "04", label: "Books & Sci-Fi", tag: "shelf" },
+];
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<string>("about-me");
-  const [isOpen, setIsOpen] = useState(false);
+  const [isArvOpen, setIsArvOpen] = useState(false);
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
+  // Scroll spy via IntersectionObserver with graceful scroll fallback
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = document.querySelectorAll("section");
-      const scrollPosition = window.scrollY + window.innerHeight / 2;
+    const sections = NAV_ITEMS.map((item) =>
+      document.getElementById(item.id)
+    ).filter((el): el is HTMLElement => el !== null);
 
-      sections.forEach((section) => {
-        const { top, height } = section.getBoundingClientRect();
-        const sectionTop = top + window.scrollY;
-        const sectionBottom = sectionTop + height;
+    if (sections.length === 0) return;
 
-        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-          setActiveSection(section.id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
         }
-      });
-    };
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // Global Cmd+K / Ctrl+K shortcut for interactive terminal
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setIsTerminalOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const navigateToSection = useCallback((sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveSection(sectionId);
+    }
   }, []);
 
   return (
-    <div className="min-w-screen max-w-[100rem] mx-auto min-h-screen grid lg:grid-cols-[1fr_2fr] scroll-smooth">
-      {/* Left Column */}
-      <aside className="lg:p-20 p-10 lg:h-screen lg:sticky lg:top-0 flex-col justify-start content-center">
-        <p className="text-sm mb-1">
-          <span className="text-white opacity-50">
-            {"<"}
-            <span className="text-red-500">{"h1"}</span>
-            {">"}
-          </span>{" "}
-          {"Hello World! I'm,"}{" "}
-          <span className="text-white opacity-50">
-            {"</"}
-            <span className="text-red-500">{"h1"}</span>
-            {">"}
-          </span>
-        </p>
-        <div className="relative flex mb-4">
-          <p
-            className={`relative lg:flex text-4xl text-white ${inter.className} font-semibold`}
+    <div className="min-w-full max-w-[100rem] mx-auto min-h-screen grid lg:grid-cols-[minmax(360px,1fr)_2fr] scroll-smooth">
+      {/* Left Sticky Command Deck */}
+      <aside className="px-8 pt-12 pb-8 lg:px-14 xl:px-20 lg:py-16 lg:h-screen lg:sticky lg:top-0 flex flex-col justify-between">
+        <div>
+          {/* Live Orbit Telemetry Pill */}
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 rounded-full border border-[--foreground]/35 bg-[--darkerBackground]/80 backdrop-blur-md text-[10px] tracking-wider text-white/85"
           >
-            Muhammad T{" "}
-            <span className="lg:flex relative lg:ml-2">
-              {" "}
-              Rafly
-              <Image
-                src={"/arv-trademark.svg"}
-                alt="RaflyARV"
-                width={250}
-                height={250}
-                onDoubleClick={() => setIsOpen(true)}
-                className="absolute cursor-pointer inset-0 translate-x-16 -translate-y-6 scale-150 lg:translate-x-16 lg:-translate-y-6"
-              />
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[--foreground] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[--foreground]" />
             </span>
+            <span className="truncate">{profile.statusBadge}</span>
+          </motion.div>
+
+          {/* Signature Scattered HTML Tag Greeting */}
+          <p className="text-xs sm:text-sm mb-2">
+            <HtmlTag name="h1" />{" "}
+            <span className="text-[--foreground]">{profile.greeting}</span>{" "}
+            <HtmlTag name="h1" closing />
           </p>
+
+          {/* Identity + ARV Easter Egg */}
+          <div className="relative flex mb-3">
+            <h1 className="relative lg:flex text-3xl sm:text-4xl text-white font-sans font-semibold tracking-tight">
+              {profile.firstName}{" "}
+              <span className="inline-flex lg:flex relative lg:ml-2 group/arv">
+                {profile.lastName}
+                <Image
+                  src="/arv-trademark.svg"
+                  alt="RaflyARV — double click for lore"
+                  title="Double-click for ARV lore"
+                  width={250}
+                  height={250}
+                  onDoubleClick={() => setIsArvOpen(true)}
+                  className="absolute cursor-pointer inset-0 translate-x-14 -translate-y-6 scale-150 lg:translate-x-16 lg:-translate-y-6 transition-transform duration-200 hover:scale-[1.58]"
+                />
+              </span>
+            </h1>
+          </div>
+
+          {/* Role Statement */}
+          <p className="text-sm text-[--foreground] font-medium mb-1">
+            {profile.roleHeadline}
+          </p>
+          <p className="text-xs font-sans text-white/65 mb-7 leading-relaxed">
+            {profile.roleSubline}
+          </p>
+
+          {/* Section Navigation */}
+          <nav aria-label="Primary sections" className="hidden lg:block w-full mb-7">
+            <ul className="flex flex-col gap-3">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToSection(item.id);
+                      }}
+                      className={`group flex items-center gap-3 text-xs font-bold transition-all duration-200 ${
+                        isActive
+                          ? "text-[--foreground] translate-x-1"
+                          : "text-white/65 hover:text-white"
+                      }`}
+                    >
+                      <span
+                        className={`h-px transition-all duration-300 ${
+                          isActive
+                            ? "w-10 bg-[--foreground]"
+                            : "w-4 bg-white/30 group-hover:w-7 group-hover:bg-white/70"
+                        }`}
+                      />
+                      <span>
+                        {item.index}. {item.label}
+                      </span>
+                      {isActive && (
+                        <span className="text-[10px] font-normal opacity-80">
+                          <HtmlTag name={item.tag} selfClosing />
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {/* Interactive Terminal Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsTerminalOpen(true)}
+            className="group w-full sm:w-auto lg:w-full flex items-center justify-between gap-3 px-3.5 py-2.5 mb-7 rounded-md border border-white/15 bg-[--darkerBackground]/75 hover:border-[--foreground]/65 hover:bg-white/[0.06] backdrop-blur-md transition-all duration-200 text-left"
+          >
+            <span className="flex items-center gap-2 text-xs text-white/85 group-hover:text-[--foreground] transition-colors">
+              <CommandLineIcon className="size-4 text-[--foreground]" />
+              <span>open terminal</span>
+            </span>
+            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-[--space-deep] border border-white/15 text-white/60 group-hover:text-white">
+              Ctrl K
+            </kbd>
+          </button>
         </div>
 
-        <p className="text-sm mb-5">Front End Developer, UI/UX Designer</p>
-
-        <nav className="hidden lg:flex w-full backdrop-blur-md mb-5">
-          <ul className="flex flex-col gap-4 p-4">
-            <li>
-              <a
-                href="#about-me"
-                className={`text-sm font-bold flex gap-x-1 transition-all duration-300 ${
-                  activeSection === "about-me"
-                    ? "text-[--foreground] scale-110"
-                    : "text-white"
-                }`}
+        {/* Socials & Coordinates Footer */}
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            {profile.socials.map((social) => (
+              <Link
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="opacity-55 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-200"
               >
-                01. About Me{" "}
-                {activeSection === "about-me" ? (
-                  <CheckIcon className="size-4 transition-transform" />
-                ) : (
-                  <></>
-                )}
-              </a>
-            </li>
-            <li>
-              <a
-                href="#experience"
-                className={`flex text-sm font-bold gap-x-1 transition-all duration-300 ${
-                  activeSection === "experience"
-                    ? "text-[--foreground] scale-110"
-                    : "text-white"
-                }`}
-              >
-                02. Experience
-                {activeSection === "experience" ? (
-                  <CheckIcon className="size-4 transition-transform" />
-                ) : (
-                  <></>
-                )}
-              </a>
-            </li>
-            <li>
-              <a
-                href="#projects"
-                className={`flex text-sm font-bold gap-x-1 transition-all duration-300 ${
-                  activeSection === "projects"
-                    ? "text-[--foreground] scale-110"
-                    : "text-white"
-                }`}
-              >
-                03. Featured Projects
-                {activeSection === "projects" ? (
-                  <CheckIcon className="size-4 transition-transform duration-300" />
-                ) : (
-                  <></>
-                )}
-              </a>
-            </li>
-          </ul>
-        </nav>
+                <Image
+                  src={social.icon}
+                  alt={social.label}
+                  width={34}
+                  height={34}
+                />
+              </Link>
+            ))}
+          </div>
 
-        <div className="flex gap-3">
-          <Link href="https://github.com/raflyarv" target="_blank">
-            <Image
-              src="/socials/github.svg"
-              alt="github-social"
-              width={40}
-              height={40}
-              className="opacity-50 hover:opacity-90 transition-all transform ease-in-out duration-150"
-            />
-          </Link>
-
-          <Link href="https://www.linkedin.com/in/raflytohir/" target="_blank">
-            <Image
-              src="/socials/linkedin.svg"
-              alt="linkedin-social"
-              width={40}
-              height={40}
-              className="opacity-50 hover:opacity-90 transition-all transform ease-in-out duration-150"
-            />
-          </Link>
-
-          <Link href="https://instagram.com/raflyarv" target="_blank">
-            <Image
-              src="/socials/instagram.svg"
-              alt="instagram-social"
-              width={40}
-              height={40}
-              className="opacity-50 hover:opacity-90 transition-all transform ease-in-out duration-150"
-            />
-          </Link>
-
-          <Link
-            href="mailto:tohirraflyy28@gmail.com"
-            target="_blank"
-            className="hover:text-[--foreground]"
-          >
-            <Image
-              src="/socials/mail.svg"
-              alt="mail-social"
-              width={40}
-              height={40}
-              className="opacity-50 hover:opacity-90 transition-all transform ease-in-out duration-150"
-            />
-          </Link>
+          <div className="flex items-center justify-between text-[10px] text-white/40 pt-1">
+            <span>{profile.coordinates}</span>
+            <button
+              type="button"
+              onClick={() => setIsArvOpen(true)}
+              className="hover:text-[--foreground] transition-colors"
+            >
+              [sig::ARV]
+            </button>
+          </div>
         </div>
       </aside>
 
-      {/* Right Column */}
-      <main className="relative w-full min-h-screen py-8 lg:p-14 overflow-visible">
-        <section id="about-me" className="mb-10">
-          <StickySectionHeader title="About Me" index={1} />
-
-          <div className="w-full flex flex-col items-center lg:items-start lg:flex-row gap-x-5 px-8">
-            <div
-              className={`relative rounded-md lg:w-[65%] backdrop-blur-md py-2 px-1 text-justify lg:text-left lg:px-4 lg:mb-0 mb-10 text-wrap text-base font-semibold leading-7 text-[--text-secondary] ${inter.className}`}
-            >
-              <span className="text-white absolute -translate-y-2 -translate-x-6 opacity-50">
-                {"<"}
-                <span className="text-red-500">{"p"}</span>
-                {">"}
-              </span>{" "}
-              <p className="mb-3">
-                I am a fresh graduate with a degree in Information Systems,
-                passionate about application development and problem-solving
-                through technology.
-                <span className="px-1 text-[--foreground]">
-                  I have developed strong skills in TypeScript and JavaScript
-                </span>
-                , with a particular focus on front-end development for nearly{" "}
-                <span className="px-1 text-[--foreground]">
-                  2 years of project experience
-                </span>{" "}
-                through classwork, research projects, and bootcamp.
-              </p>
-              <p>
-                My experience includes building user-friendly applications,
-                ensuring responsive and engaging user interfaces, and working
-                with modern frameworks and technologies. Always open to new
-                challenges, I aim to contribute my knowledge and enthusiasm to
-                innovative development teams.
-              </p>
-              <span className="text-white absolute -translate-y-5 -translate-x-6 opacity-50">
-                {"</"}
-                <span className="text-red-500">{"p"}</span>
-                {">"}
-              </span>{" "}
-            </div>
-
-            <div className="group relative inline-block">
-              <div className="absolute pointer-events-none inset-0 w-[300px] h-[300px] border-2 border-[--foreground] rounded-md translate-x-3 translate-y-3 lg:translate-x-1 lg:translate-y-1 lg:group-hover:translate-x-3 lg:group-hover:translate-y-3 transition-transform"></div>
-              {/* Image */}
-              <div className="relative z-5">
-                <Image
-                  placeholder="blur"
-                  blurDataURL="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP88TSyHgAHygK3vy14DgAAAABJRU5ErkJggg=="
-                  priority
-                  src={profilePic}
-                  alt="Profile"
-                  width={300}
-                  height={300}
-                  className="rounded-md inset-0 transition-all group-hover:grayscale-0 group-hover:mix-blend-normal lg:group-hover:-translate-y-1 lg:group-hover:-translate-x-1"
-                />
-                <div className="hidden rounded-md lg:block absolute inset-0 bg-[#f8e559] mix-blend-multiply group-hover:opacity-0 transition-opacity"></div>
-              </div>
-            </div>
-          </div>
+      {/* Right Narrative Column */}
+      <main className="relative w-full min-h-screen py-6 lg:py-14 lg:pr-10 xl:pr-14 overflow-visible">
+        <section id="about-me" className="scroll-mt-10">
+          <AboutSection />
         </section>
 
-        <section id="experience">
+        <section id="experience" className="scroll-mt-10">
           <ExperienceSection />
         </section>
 
-        <section id="projects">
+        <section id="projects" className="scroll-mt-10">
           <ProjectSection />
+        </section>
+
+        <section id="shelf" className="scroll-mt-10">
+          <ShelfSection />
         </section>
 
         <MainFooter />
 
-        <ARVModalDialog isOpen={isOpen} setIsOpen={setIsOpen} />
+        <ARVModalDialog isOpen={isArvOpen} setIsOpen={setIsArvOpen} />
+        <CommandTerminal
+          isOpen={isTerminalOpen}
+          setIsOpen={setIsTerminalOpen}
+          onOpenArvLore={() => setIsArvOpen(true)}
+          onNavigateSection={navigateToSection}
+        />
       </main>
+
+      {/* Floating Mobile Terminal Quick Button */}
+      <button
+        type="button"
+        onClick={() => setIsTerminalOpen(true)}
+        aria-label="Open interactive terminal"
+        className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border border-[--foreground]/60 bg-[--space-deep]/90 text-[--foreground] shadow-xl backdrop-blur-md text-xs font-bold"
+      >
+        <CommandLineIcon className="size-4" />
+        <span>CLI</span>
+      </button>
     </div>
   );
 }

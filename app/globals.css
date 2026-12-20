@@ -2,49 +2,90 @@
 @tailwind components;
 @tailwind utilities;
 
-/* :root {
-  --background: #f8e559;
-  --foreground: #332941;
-} */
-
 @font-face {
-  font-family: 'RobotoMono';
-  src: url('static/fonts/RobotoMono-VariableFont_wght.ttf'), 
-  url('static/fonts/RobotoMono-Italic-VariableFont_wght.ttf');
+  font-family: "RobotoMono";
+  src: url("static/fonts/RobotoMono-VariableFont_wght.ttf"),
+    url("static/fonts/RobotoMono-Italic-VariableFont_wght.ttf");
   font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
   --background: #332941;
+  --space-deep: #21192e;
   --foreground: #f8e559;
 
   --darkerBackground: #271d37;
+  --plainBackground: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.1);
 
-  --plainBackground: rgba(255, 255, 255, 0.2);
+  --text-primary: rgba(255, 255, 255, 0.96);
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.5);
 
-  --text-primary: rgba(255, 255, 255);
-  --text-secondary: rgba(255, 255, 255, 0.8);
+  --tag-bracket: rgba(255, 255, 255, 0.36);
+  --tag-name: #f87171;
+}
+
+html {
+  background-color: var(--space-deep);
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(
+      ellipse 80% 50% at 15% 10%,
+      rgba(92, 68, 128, 0.38),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 85% 85%,
+      rgba(248, 229, 89, 0.05),
+      transparent 60%
+    ),
+    linear-gradient(160deg, var(--background) 0%, #2b2138 55%, var(--space-deep) 100%);
+  background-attachment: fixed;
+  font-family: var(--font-martian-mono), monospace;
+  overflow-x: hidden;
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
+::selection {
+  background: var(--foreground);
+  color: var(--space-deep);
+}
+
+/* Custom subtle cosmic scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(248, 229, 89, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(248, 229, 89, 0.55);
+}
+
+/* Hide scrollbar utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: 0;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .project-background {
-  /* background: #CBEB7B; */
-  background: radial-gradient(circle, rgba(203, 235, 123, 1) 20%, rgba(187, 170, 209, 1) 100%);
+  background: radial-gradient(
+    circle,
+    rgba(203, 235, 123, 1) 20%,
+    rgba(187, 170, 209, 1) 100%
+  );
 }

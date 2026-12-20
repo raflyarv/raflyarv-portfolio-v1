@@ -1,6 +1,6 @@
 import { useTabs } from "@/app/hooks/TabsContext";
 import { Button } from "@headlessui/react";
-import { MouseEventHandler, useReducer, useState } from "react";
+import { MouseEventHandler } from "react";
 
 interface ListItem {
   id: number;

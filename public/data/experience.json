@@ -1,0 +1,130 @@
+{
+  "experiences": [
+    {
+      "id": "cimb-devops",
+      "period": {
+        "start": "2026-07",
+        "end": "Present"
+      },
+      "position": "DevOps Engineer (CIPTA Program)",
+      "company": "PT Bank CIMB Niaga Tbk",
+      "programGroup": "CIMB Niaga · CIPTA Program",
+      "phase": "cimb-cipta",
+      "domainTags": ["DevOps", "Fullstack", "Infra"],
+      "description": "Continuing my CIPTA Program trajectory as a DevOps Engineer—bridging application development and operations. Exploring end-to-end delivery across frontend web, backend services, CI/CD automation, container orchestration, and observability while reviving mobile development with React Native.",
+      "builtWith": [
+        "TypeScript",
+        "Next.js",
+        "Node.js",
+        "Docker",
+        "CI/CD",
+        "Linux",
+        "React Native"
+      ],
+      "companyWebsite": "https://www.cimbniaga.co.id/"
+    },
+    {
+      "id": "cimb-appdev",
+      "period": {
+        "start": "2025-07",
+        "end": "2026-07"
+      },
+      "position": "Application Developer (CIPTA Program)",
+      "company": "PT Bank CIMB Niaga Tbk",
+      "programGroup": "CIMB Niaga · CIPTA Program",
+      "phase": "cimb-cipta",
+      "domainTags": ["Fullstack", "Frontend", "Backend"],
+      "description": "Completed a 1-year rotation as an Application Developer under CIMB Niaga's CIPTA Program. Built, refined, and shipped production web applications and backend integrations in an enterprise banking environment, laying the fullstack foundation for my move into DevOps.",
+      "builtWith": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "REST APIs",
+        "SQL",
+        "Git"
+      ],
+      "companyWebsite": "https://www.cimbniaga.co.id/"
+    },
+    {
+      "id": "bca-intern",
+      "period": {
+        "start": "2024-01",
+        "end": "2024-07"
+      },
+      "position": "Front End Developer Intern",
+      "company": "PT Bank Central Asia, Tbk",
+      "phase": "internship",
+      "domainTags": ["Frontend", "Containers"],
+      "description": "Led the end-to-end redesign and redevelopment of a Web Shell App, a critical interface for collaboration partners to test BCA's API products (OneKlik, Sakuku, Magna Carta, etc.) over a 6-month period.",
+      "builtWith": [
+        "TypeScript",
+        "Next.js",
+        "Material UI",
+        "Podman",
+        "Red Hat OpenShift Container Platform"
+      ],
+      "companyWebsite": "https://www.bca.co.id/"
+    },
+    {
+      "id": "untar-uiux",
+      "period": {
+        "start": "2023-08",
+        "end": "2024-11"
+      },
+      "position": "UI/UX Designer (Research)",
+      "company": "Tarumanagara University",
+      "phase": "university",
+      "domainTags": ["UI/UX", "Research"],
+      "description": "Collaborated with multidisciplinary lecturers in a research initiative, successfully delivering two grand-scale projects within a span of 1 year. Conducted user research, created wireframes and prototypes, and crafted intuitive, user-focused interfaces.",
+      "builtWith": ["Figma", "ClickUp", "Canva Pro"],
+      "companyWebsite": "https://untar.ac.id/"
+    },
+    {
+      "id": "untar-fe-lab",
+      "period": {
+        "start": "2023-08",
+        "end": "2023-12"
+      },
+      "position": "Front End Programming Lab Instructor",
+      "company": "Tarumanagara University",
+      "phase": "university",
+      "domainTags": ["Teaching", "Frontend"],
+      "description": "Guided 58 computer science students in essential web development languages: HTML, CSS, and JavaScript, providing a solid foundation in AngularJS as the primary web development framework.",
+      "builtWith": ["HTML", "CSS", "AngularJS", "JavaScript"],
+      "companyWebsite": "https://fti.untar.ac.id/"
+    },
+    {
+      "id": "untar-web-lab",
+      "period": {
+        "start": "2023-08",
+        "end": "2023-12"
+      },
+      "position": "Web Development Lab Instructor",
+      "company": "Tarumanagara University",
+      "phase": "university",
+      "domainTags": ["Teaching", "UI/UX"],
+      "description": "Instructed 125 students across diverse faculties in UI/UX design and web building, demonstrating digital transformation across industries through live SME student projects.",
+      "builtWith": ["Figma", "Wix Website Builder", "HTML", "CSS"],
+      "companyWebsite": "https://fti.untar.ac.id/"
+    },
+    {
+      "id": "untar-oracle-lab",
+      "period": {
+        "start": "2023-08",
+        "end": "2023-12"
+      },
+      "position": "Oracle Database Administrator Lab Instructor",
+      "company": "Tarumanagara University",
+      "phase": "university",
+      "domainTags": ["Teaching", "Database", "Linux"],
+      "description": "Instructed 20+ computer science students on operating Oracle Database via Linux in VirtualBox and executing Oracle SQL queries directly through the Linux command line.",
+      "builtWith": [
+        "Oracle Database",
+        "Oracle SQL Developer",
+        "Linux",
+        "VirtualBox"
+      ],
+      "companyWebsite": "https://fti.untar.ac.id/"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "subtitle": "Stories, worlds, and ideas orbiting my mind—swap any entry in public/data/shelf.json to personalize your shelf.",
+  "items": [
+    {
+      "id": "project-hail-mary",
+      "title": "Project Hail Mary",
+      "creator": "Andy Weir",
+      "medium": "Book",
+      "category": "Books",
+      "status": "All-Time Favorite",
+      "year": "2021",
+      "tags": ["Hard Sci-Fi", "Space", "Problem Solving"],
+      "note": "Engineering optimism in deep space—the exact energy of debugging an impossible problem step by step until something clicks."
+    },
+    {
+      "id": "three-body-problem",
+      "title": "The Three-Body Problem",
+      "creator": "Cixin Liu",
+      "medium": "Book",
+      "category": "Books",
+      "status": "Currently Reading",
+      "year": "2008",
+      "tags": ["Cosmic Scale", "Sci-Fi", "Astrophysics"],
+      "note": "Mind-bending cosmic scale that reframes how small—and yet how curious—humanity is in the universe."
+    },
+    {
+      "id": "dune",
+      "title": "Dune",
+      "creator": "Frank Herbert",
+      "medium": "Book",
+      "category": "Books",
+      "status": "Completed",
+      "year": "1965",
+      "tags": ["Space Opera", "Worldbuilding", "Philosophy"],
+      "note": "Unmatched worldbuilding where ecology, systems thinking, and human ambition collide across light-years."
+    },
+    {
+      "id": "interstellar",
+      "title": "Interstellar",
+      "creator": "Christopher Nolan",
+      "medium": "Film",
+      "category": "Sci-Fi & Cinema",
+      "status": "All-Time Favorite",
+      "year": "2014",
+      "tags": ["Space Exploration", "Relativity", "Soundtrack"],
+      "note": "A reminder that curiosity, science, and human connection are worth crossing event horizons for."
+    },
+    {
+      "id": "the-expanse",
+      "title": "The Expanse",
+      "creator": "James S. A. Corey",
+      "medium": "Series",
+      "category": "Sci-Fi & Cinema",
+      "status": "Watching",
+      "year": "2015",
+      "tags": ["Orbital Mechanics", "Sci-Fi Series", "Space"],
+      "note": "Grounded physics, lived-in spacecraft interfaces, and telemetry aesthetics that quietly inspired parts of this site."
+    },
+    {
+      "id": "arrival",
+      "title": "Arrival",
+      "creator": "Denis Villeneuve",
+      "medium": "Film",
+      "category": "Sci-Fi & Cinema",
+      "status": "Completed",
+      "year": "2016",
+      "tags": ["First Contact", "Linguistics", "Minimalist Sci-Fi"],
+      "note": "Quiet, minimalist, and deeply thoughtful—proof that sci-fi makes the strongest statement when it doesn't have to shout."
+    }
+  ]
+}

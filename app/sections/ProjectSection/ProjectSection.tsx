@@ -1,44 +1,92 @@
-import { ProjectsCard, StickySectionHeader } from "@/app/components";
-import { ArrowUpRightIcon } from "@heroicons/react/16/solid";
-import Link from "next/link";
-// import { Inter } from "next/font/google";
-import projectData from "@/public/dummy/projects.json";
+"use client";
 
-// const inter = Inter({
-//   subsets: ["latin"],
-//   display: "swap",
-// });
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRightIcon } from "@heroicons/react/16/solid";
+import { AnimatePresence, motion } from "framer-motion";
+import ProjectsCard from "@/app/components/ProjectsCard";
+import StickySectionHeader from "@/app/components/StickySectionHeader";
+import HtmlTag from "@/app/components/HtmlTag";
+import rawProjects from "@/public/data/projects.json";
+import { ProjectCategory, ProjectsDataset } from "@/app/types/portfolio";
+
+const projectData = rawProjects as ProjectsDataset;
+
+type ProjectFilter = "All" | ProjectCategory;
+
+const FILTERS: ProjectFilter[] = ["All", "Mobile", "Web", "UI/UX"];
 
 export default function ProjectSection() {
+  const [selectedCategory, setSelectedCategory] =
+    useState<ProjectFilter>("All");
+
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === "All") return projectData.projects;
+    return projectData.projects.filter(
+      (project) => project.category === selectedCategory
+    );
+  }, [selectedCategory]);
+
   return (
-    <>
-      {/* Project Section */}
-      <div className="w-full mb-7 relative">
-        <StickySectionHeader title="Featured Projects" index={3} />
+    <div className="w-full mb-16 relative">
+      <StickySectionHeader title="Featured Projects" index={3} tag="projects" />
 
-        <div className="px-8">
-          {projectData.projects.map((project, index) => (
-            <ProjectsCard key={index} project={project} />
-          ))}
-
-          <div className="flex items-center justify-between group">
-            <Link
-              href="/projects"
-              className="w-fit flex gap-x-1 transition-transform group-hover:scale-[1.02] group-hover:-translate-y-1 group-hover:translate-x-5 ease-in-out duration-300"
-            >
-              <p className="text-sm group-hover:text-white transition-colors duration-300 relative">
-                View All Projects
-                <span className="absolute bottom-0 left-0 h-0.5 bg-white w-0 transition-all duration-300 group-hover:w-full"></span>
-              </p>
-              <ArrowUpRightIcon className="size-4 group-hover:-translate-y-1 group-hover:text-white transition-all duration-300" />
-            </Link>
-            {/* Line */}
-            <span className="h-0.5 w-[25%] lg:w-[50%] bg-yellow-500 transition-all duration-300 group-hover:bg-white group-hover:lg:w-[70%] group-hover:w-[35%]"></span>
+      <div className="px-6 lg:px-8">
+        {/* Category Filter Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div className="flex flex-wrap gap-2">
+            {FILTERS.map((filter) => {
+              const isActive = selectedCategory === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setSelectedCategory(filter)}
+                  className={`relative px-3 py-1 rounded-md text-xs border transition-colors ${
+                    isActive
+                      ? "text-[--space-deep] border-[--foreground] font-bold"
+                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-[--darkerBackground]/60"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="project-filter-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-md bg-[--foreground] -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{filter}</span>
+                </button>
+              );
+            })}
           </div>
+          <span className="text-[11px] hidden sm:inline">
+            <HtmlTag name="builds" attr={`count="${filteredProjects.length}"`} />
+          </span>
+        </div>
+
+        {/* Project Cards */}
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project) => (
+            <ProjectsCard key={project.id} project={project} />
+          ))}
+        </AnimatePresence>
+
+        {/* Archive CTA */}
+        <div className="mt-6 flex items-center justify-between group">
+          <Link
+            href="/projects"
+            className="w-fit flex items-center gap-x-1.5 transition-transform group-hover:translate-x-2 ease-in-out duration-300"
+          >
+            <p className="text-sm group-hover:text-white transition-colors duration-300 relative">
+              View All Projects Archive
+              <span className="absolute bottom-0 left-0 h-0.5 bg-white w-0 transition-all duration-300 group-hover:w-full" />
+            </p>
+            <ArrowUpRightIcon className="size-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white transition-all duration-300" />
+          </Link>
+          <span className="h-px w-[24%] lg:w-[50%] bg-[--foreground]/60 transition-all duration-300 group-hover:bg-white group-hover:lg:w-[64%]" />
         </div>
       </div>
-
-      {/* Project Section */}
-    </>
+    </div>
   );
 }

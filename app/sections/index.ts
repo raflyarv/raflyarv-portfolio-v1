@@ -1,4 +1,6 @@
+import AboutSection from "./AboutSection";
 import ExperienceSection from "./ExperienceSection";
 import ProjectSection from "./ProjectSection";
+import ShelfSection from "./ShelfSection";
 
-export { ExperienceSection, ProjectSection };
+export { AboutSection, ExperienceSection, ProjectSection, ShelfSection };

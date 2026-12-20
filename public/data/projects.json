@@ -1,0 +1,53 @@
+{
+  "projects": [
+    {
+      "id": "eksplor-laweyan",
+      "year": "2022",
+      "previewImg": "/thumbnails/projects/eksplor-laweyan.png",
+      "name": "Eksplor Laweyan App",
+      "role": "UI/UX Designer & Mobile Developer",
+      "organization": "Tarumanagara University",
+      "description": "Developed a React Native mobile app as part of my university thesis, inspired by a research collaboration aligned with SDG 11: Sustainable Cities and Communities. Built for Kampung Batik Laweyan in Solo to promote cultural preservation through digitalization—and now the spark behind my current React Native revival.",
+      "device": "Mobile",
+      "category": "Mobile",
+      "highlightTag": "Thesis · React Native Revival Origin",
+      "builtWith": ["React Native", "MongoDB", "TypeScript", "NodeJS"],
+      "githubLink": "https://github.com/raflyarv/eksplor-laweyan",
+      "gitlabLink": "",
+      "figmaLink": "https://www.figma.com/design/39KJiCI1vsUTY1Jc7K8Eza/Laweyan-App?node-id=80-318&t=b0MBkbgGQ9VvZdJy-1",
+      "link": ""
+    },
+    {
+      "id": "vicara-3",
+      "year": "2024",
+      "previewImg": "/thumbnails/projects/vicara-app.png",
+      "name": "VICARA 3.0 Mobile App - SlateARV Theme",
+      "role": "UI/UX Designer",
+      "organization": "Tarumanagara University",
+      "description": "A mobile application tailored for children and young adults with Autism Spectrum Disorder (ASD) who face communication challenges. Integrates the Fitzgerald Color System and was shaped through FGDs with linguistics and psychology experts to bridge communication gaps inclusively.",
+      "device": "Mobile",
+      "category": "UI/UX",
+      "builtWith": ["Figma", "Canva Pro", "ClickUp"],
+      "githubLink": "",
+      "gitlabLink": "",
+      "link": "https://vicara.id/",
+      "figmaLink": "https://www.figma.com/design/jA9zfdrxuTFwbU8UC3mH4c/Vicara-3.0-%5BRafly%5D---SlateARV?node-id=51-158&t=s9v2OyuJ2nZeQFRR-1"
+    },
+    {
+      "id": "comphy",
+      "year": "2022",
+      "previewImg": "/thumbnails/projects/comphy-web.png",
+      "name": "Comphy (Community Photography)",
+      "role": "Front End Developer",
+      "organization": "SYNRGY Academy Batch Grab",
+      "description": "Developed a community-based web app for a bootcamp final project focused on photography. Connects enthusiasts to share, explore, and engage with visual storytelling through a responsive Next.js front end paired with Express services.",
+      "device": "Web",
+      "category": "Web",
+      "builtWith": ["Next.js", "Tailwind CSS", "JavaScript", "Express"],
+      "githubLink": "",
+      "gitlabLink": "https://gitlab.com/raflyarv/comphy-fe",
+      "figmaLink": "",
+      "link": "https://comphy.vercel.app/"
+    }
+  ]
+}

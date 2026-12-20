@@ -1,0 +1,60 @@
+{
+  "projectArchive": [
+    {
+      "title": "Web Shell App 3.0",
+      "subtitle": "Part of IT BCA Internship",
+      "category": "Web",
+      "description": "Redesigned and redeveloped a Web Shell App to enhance API testing for collaboration partners, aligned with microservices architecture standards and containerized deployment.",
+      "builtWith": [
+        "Next.js",
+        "Material UI",
+        "Podman",
+        "Red Hat OpenShift Container Platform"
+      ],
+      "githubLink": "",
+      "link": ""
+    },
+    {
+      "title": "Eksplor Laweyan - Web Admin",
+      "subtitle": "Part of Thesis Project and Research",
+      "category": "Web",
+      "description": "Developed a web-based dashboard for batik tenant sellers to manage data displayed on the Eksplor Laweyan mobile app, enabling seamless fullstack synchronization.",
+      "builtWith": [
+        "Next.js",
+        "TypeScript",
+        "Material UI",
+        "MongoDB",
+        "NodeJS"
+      ],
+      "githubLink": "https://github.com/raflyarv/laweyan-admin",
+      "link": ""
+    },
+    {
+      "title": "Evanindo Colorlib's - Travelo Web Mockup",
+      "subtitle": "Part of Web Development Uni Course",
+      "category": "Web",
+      "description": "Customized Travelo web mockup tailored for Evanindo Wisata using foundational HTML, pure CSS, and JavaScript.",
+      "builtWith": ["HTML", "CSS", "JavaScript"],
+      "githubLink": "https://github.com/raflyarv/MidtermWebMockup",
+      "link": "https://raflyarv.github.io/MidtermWebMockup/"
+    },
+    {
+      "title": "FTI Access Mobile App",
+      "subtitle": "Part of Software Development Uni Course",
+      "category": "UI/UX",
+      "description": "A UI/UX team design for a faculty portal app simplifying student access to schedules, announcements, and class modules through usability benchmarking.",
+      "builtWith": ["Figma", "Canva Pro", "ClickUp"],
+      "link": "https://www.figma.com/design/59NX4Hk8j7dE7JJ67D458S/App-FTI-Untar---Software-Development?node-id=0-1&t=jeAXjodW8xYefOM3-1",
+      "githubLink": ""
+    },
+    {
+      "title": "COSRX Mobile App",
+      "subtitle": "Part of Enterprise Database Uni Course",
+      "category": "UI/UX",
+      "description": "A reimagined COSRX mobile shopping experience crafted with User Centered Design (UCD) principles for intuitive product discovery.",
+      "builtWith": ["Figma", "Canva Pro"],
+      "link": "https://www.figma.com/design/cmg6KU3kDghGHjNZ3K8LEg/UI-COSRX?node-id=0-1&t=PnW4mR4r54OgNxhf-1",
+      "githubLink": ""
+    }
+  ]
+}
