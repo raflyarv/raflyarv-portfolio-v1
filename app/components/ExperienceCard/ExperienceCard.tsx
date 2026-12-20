@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowUpRightIcon } from "@heroicons/react/16/solid";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ExperienceData } from "@/app/types/portfolio";
 
@@ -63,15 +62,12 @@ export default function ExperienceCard({
   );
 
   return (
-    <motion.div
-      layout="position"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: isDimmed ? 0.48 : 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.24 }}
+    <div
       className={`relative w-full ${
         isLinkedNext ? "mb-1.5" : "mb-4"
-      } flex flex-col lg:flex-row justify-between items-start lg:p-5 p-4 rounded-lg border transition-colors duration-200 backdrop-blur-md ${
+      } flex flex-col lg:flex-row justify-between items-start lg:p-5 p-4 rounded-lg border transition-all duration-200 motion-reduce:transition-none backdrop-blur-md ${
+        isDimmed ? "opacity-50" : "opacity-100"
+      } ${
         isPro
           ? "border-border-subtle border-l-2 border-l-foreground/75 bg-surface-deep/65 hover:border-foreground/40 hover:bg-white/[0.06] hover:shadow-lg"
           : "border-border-subtle border-l-2 border-l-purple-300/50 bg-surface-deep/45 hover:border-purple-300/40 hover:bg-white/[0.05] hover:shadow-md"
@@ -202,6 +198,6 @@ export default function ExperienceCard({
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

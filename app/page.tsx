@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CommandLineIcon } from "@heroicons/react/16/solid";
 import { motion } from "framer-motion";
 import {
@@ -65,33 +65,100 @@ export default function Home() {
   const [isArvOpen, setIsArvOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
-  // Scroll spy via IntersectionObserver
-  useEffect(() => {
-    const sections = ALL_NAV_ITEMS.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => el !== null);
+  const scrollLockRef = useRef<{
+    targetId: string | null;
+    timer: number | null;
+  }>({ targetId: null, timer: null });
 
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+  const releaseScrollLock = useCallback(() => {
+    if (scrollLockRef.current.timer !== null) {
+      window.clearTimeout(scrollLockRef.current.timer);
+      scrollLockRef.current.timer = null;
+    }
+    scrollLockRef.current.targetId = null;
   }, []);
+
+  // Deterministic rAF-throttled scroll spy (handles tall sections like Mission Log cleanly)
+  useEffect(() => {
+    let rafId = 0;
+
+    const computeActiveSection = () => {
+      rafId = 0;
+      if (scrollLockRef.current.targetId) return;
+
+      const sections = ALL_NAV_ITEMS.map((item) =>
+        document.getElementById(item.id)
+      ).filter((el): el is HTMLElement => el !== null);
+
+      if (sections.length === 0) return;
+
+      // Bottom-of-page guard so short bottom sections always highlight
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+
+      const activationY = Math.min(window.innerHeight * 0.3, 260);
+      let currentId = sections[0].id;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationY) {
+          currentId = section.id;
+        }
+      }
+      setActiveSection(currentId);
+    };
+
+    const scheduleCheck = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(computeActiveSection);
+    };
+
+    const handleScrollEnd = () => {
+      if (scrollLockRef.current.targetId) {
+        releaseScrollLock();
+        scheduleCheck();
+      }
+    };
+
+    const handleUserInterrupt = () => {
+      if (scrollLockRef.current.targetId) {
+        releaseScrollLock();
+      }
+    };
+
+    const handleKeyInterrupt = (event: KeyboardEvent) => {
+      if (
+        scrollLockRef.current.targetId &&
+        ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(
+          event.key
+        )
+      ) {
+        releaseScrollLock();
+      }
+    };
+
+    computeActiveSection();
+    window.addEventListener("scroll", scheduleCheck, { passive: true });
+    window.addEventListener("resize", scheduleCheck, { passive: true });
+    window.addEventListener("scrollend", handleScrollEnd, { passive: true });
+    window.addEventListener("wheel", handleUserInterrupt, { passive: true });
+    window.addEventListener("touchstart", handleUserInterrupt, { passive: true });
+    window.addEventListener("keydown", handleKeyInterrupt);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      releaseScrollLock();
+      window.removeEventListener("scroll", scheduleCheck);
+      window.removeEventListener("resize", scheduleCheck);
+      window.removeEventListener("scrollend", handleScrollEnd);
+      window.removeEventListener("wheel", handleUserInterrupt);
+      window.removeEventListener("touchstart", handleUserInterrupt);
+      window.removeEventListener("keydown", handleKeyInterrupt);
+    };
+  }, [releaseScrollLock]);
 
   // Global Cmd+K / Ctrl+K shortcut for interactive terminal
   useEffect(() => {
@@ -105,13 +172,32 @@ export default function Home() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const navigateToSection = useCallback((sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const navigateToSection = useCallback(
+    (sectionId: string) => {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      releaseScrollLock();
       setActiveSection(sectionId);
-    }
-  }, []);
+
+      if (!prefersReduced) {
+        scrollLockRef.current.targetId = sectionId;
+        scrollLockRef.current.timer = window.setTimeout(() => {
+          releaseScrollLock();
+        }, 750);
+      }
+
+      el.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start",
+      });
+    },
+    [releaseScrollLock]
+  );
 
   const renderNavItem = (item: NavItem) => {
     const isActive = activeSection === item.id;

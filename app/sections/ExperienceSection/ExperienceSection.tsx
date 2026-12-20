@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@heroicons/react/16/solid";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ExperienceCard from "@/app/components/ExperienceCard";
 import StickySectionHeader from "@/app/components/StickySectionHeader";
 import HtmlTag from "@/app/components/HtmlTag";
@@ -69,6 +69,7 @@ export default function ExperienceSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [activeTrack, setActiveTrack] = useState<TrackFilter>("all");
   const [activeSub, setActiveSub] = useState<SubFilter>("all");
+  const shouldReduceMotion = useReducedMotion();
 
   // All counts derived dynamically from public/data/experience.json
   const counts = useMemo(() => {
@@ -319,8 +320,18 @@ export default function ExperienceSection() {
           </motion.p>
         </div>
 
-        {/* Experience List (Grouped clearly in All view) */}
-        <div className="relative">
+        {/* Experience List (Single keyed container avoids popLayout overlap/flicker) */}
+        <motion.div
+          key={`${activeTrack}-${activeSub}`}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 0.2, ease: "easeOut" }
+          }
+          className="relative"
+        >
           {showSplitGroups ? (
             <>
               <div className="mb-3 flex items-center gap-3">
@@ -332,9 +343,7 @@ export default function ExperienceSection() {
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-r from-foreground/40 to-transparent" />
               </div>
-              <AnimatePresence mode="popLayout">
-                {renderGroup(proItems)}
-              </AnimatePresence>
+              {renderGroup(proItems)}
 
               <div className="mt-8 mb-3 flex items-center gap-3">
                 <span className="text-[11px] font-bold tracking-wider text-purple-200">
@@ -345,16 +354,12 @@ export default function ExperienceSection() {
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-r from-purple-300/35 to-transparent" />
               </div>
-              <AnimatePresence mode="popLayout">
-                {renderGroup(uniItems)}
-              </AnimatePresence>
+              {renderGroup(uniItems)}
             </>
           ) : (
-            <AnimatePresence mode="popLayout">
-              {renderGroup(filteredExperiences)}
-            </AnimatePresence>
+            renderGroup(filteredExperiences)
           )}
-        </div>
+        </motion.div>
 
         {/* Resume CTA */}
         <div className="mt-6 flex items-center justify-between group">
