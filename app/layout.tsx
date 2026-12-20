@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { TabsProvider } from "./hooks/TabsContext";
 import StarfieldCanvas from "./components/StarfieldCanvas";
+import MotionProvider from "./components/MotionProvider";
 
 const martianMono = Martian_Mono({
   subsets: ["latin"],
@@ -43,7 +44,9 @@ export default function RootLayout({
       <body className="font-mono antialiased m-0 p-0 w-full min-h-screen relative">
         <StarfieldCanvas />
         <div className="relative z-10">
-          <TabsProvider defaultIndex={1}>{children}</TabsProvider>
+          <MotionProvider>
+            <TabsProvider defaultIndex={1}>{children}</TabsProvider>
+          </MotionProvider>
         </div>
         <Analytics />
         <SpeedInsights />

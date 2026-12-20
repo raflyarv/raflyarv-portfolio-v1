@@ -6,7 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "audit:lighthouse:mobile": "npx --yes lighthouse http://localhost:3000 --only-categories=performance,accessibility --output=html --output=json --output-path=./lighthouse-mobile --chrome-flags=\"--headless=new\"",
+    "audit:lighthouse:desktop": "npx --yes lighthouse http://localhost:3000 --preset=desktop --only-categories=performance,accessibility --output=html --output=json --output-path=./lighthouse-desktop --chrome-flags=\"--headless=new\""
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",

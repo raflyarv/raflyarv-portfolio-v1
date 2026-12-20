@@ -15,26 +15,25 @@ export default function ProjectsCard({ project }: ProjectProps) {
 
   return (
     <motion.article
-      layout
+      layout="position"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.28 }}
-      className={`group w-full p-4 lg:p-5 items-center flex flex-col lg:flex-row lg:justify-between gap-6 mb-6 rounded-lg border border-white/10 bg-surface-deep/45 backdrop-blur-md hover:border-foreground/40 hover:bg-white/6 hover:shadow-lg transition-all duration-300 ${
+      className={`group w-full p-4 lg:p-5 items-center flex flex-col lg:flex-row lg:justify-between gap-6 mb-6 rounded-lg border border-border-subtle bg-surface-deep/55 backdrop-blur-md hover:border-foreground/40 hover:bg-white/6 hover:shadow-lg transition-all duration-300 ${
         !isMobile ? "lg:flex-row-reverse" : ""
       }`}
     >
       {/* Thumbnail Container */}
       <div
-        className={`relative flex items-center justify-center rounded-md overflow-hidden bg-space-deep/50 border border-white/5 p-3 shrink-0 ${
+        className={`relative flex items-center justify-center rounded-md overflow-hidden bg-space-deep/55 border border-white/5 p-3 shrink-0 ${
           isMobile ? "w-[70%] sm:w-[210px] lg:w-[28%]" : "w-full lg:w-[38%]"
         }`}
       >
         <Image
-          priority
           src={project.previewImg}
           alt={project.name}
-          className="object-contain transition-transform duration-300 ease-out group-hover:scale-105 max-h-[230px] w-auto"
+          className="object-contain transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none max-h-[230px] w-auto"
           width={isMobile ? 200 : 340}
           height={isMobile ? 220 : 220}
         />
@@ -43,7 +42,7 @@ export default function ProjectsCard({ project }: ProjectProps) {
       {/* Project Content */}
       <div className="w-full lg:flex-1">
         <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="text-[11px] font-mono text-white/45">
+          <span className="text-[11px] font-mono text-white/65">
             {`<!-- ${project.year} · ${project.device} -->`}
           </span>
           {project.highlightTag && (

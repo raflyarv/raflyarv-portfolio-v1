@@ -9,15 +9,18 @@
   "coordinates": "JKT · 6.20°S 106.84°E",
   "location": "Jakarta, Indonesia",
   "bio": {
-    "introLead": "I'm a Fullstack Developer currently orbiting as a",
-    "introHighlightOne": "DevOps Engineer at CIMB Niaga under the CIPTA Program",
-    "introMiddle": "—a natural continuation after spending a full year (Jul 2025 – Jul 2026) as an",
-    "introHighlightTwo": "Application Developer",
-    "introEnd": "building and evolving enterprise software from the inside out.",
-    "secondParagraphLead": "Stepping into DevOps has let me stretch beyond front-end interfaces into backend architecture, CI/CD pipelines, and resilient systems. Alongside that, I'm actively",
-    "secondParagraphHighlight": "reviving my mobile engineering journey with React Native",
-    "secondParagraphEnd": "—picking up the thread I first started back in my university thesis.",
-    "thirdParagraph": "When I'm not shipping code or tuning pipelines, you'll usually find me deep inside a good book, drifting through space documentaries, or rewatching sci-fi worlds that make the future feel close."
+    "short": {
+      "lead": "Fullstack Developer orbiting as a",
+      "highlightOne": "DevOps Engineer @ CIMB Niaga (CIPTA)",
+      "middle": "—continuing after a year as an",
+      "highlightTwo": "Application Developer",
+      "end": "(Jul 2025 – Jul 2026). Building across web, backend, infra, and reviving React Native."
+    },
+    "extended": [
+      "Spending my first year in CIMB Niaga's CIPTA Program as an Application Developer grounded me in shipping production banking software. Moving into DevOps opened up the rest of the stack—letting me work end-to-end across frontend interfaces, backend services, CI/CD pipelines, and resilient containerized systems.",
+      "Outside of work, I'm reviving my mobile development journey with React Native—picking up the thread I first started back in my university thesis (Eksplor Laweyan) with stronger architectural discipline and fullstack context.",
+      "Off-orbit, you'll usually find me deep in a good book, drifting through space documentaries, or rewatching minimalist sci-fi worlds that make the future feel close."
+    ]
   },
   "focusOrbit": [
     {

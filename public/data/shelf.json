@@ -9,6 +9,7 @@
       "category": "Books",
       "status": "All-Time Favorite",
       "year": "2021",
+      "mascot": "rocky",
       "tags": ["Hard Sci-Fi", "Space", "Problem Solving"],
       "note": "Engineering optimism in deep space—the exact energy of debugging an impossible problem step by step until something clicks."
     },
@@ -20,6 +21,7 @@
       "category": "Books",
       "status": "Currently Reading",
       "year": "2008",
+      "mascot": "trisolaris",
       "tags": ["Cosmic Scale", "Sci-Fi", "Astrophysics"],
       "note": "Mind-bending cosmic scale that reframes how small—and yet how curious—humanity is in the universe."
     },
@@ -31,6 +33,7 @@
       "category": "Books",
       "status": "Completed",
       "year": "1965",
+      "mascot": "sandworm",
       "tags": ["Space Opera", "Worldbuilding", "Philosophy"],
       "note": "Unmatched worldbuilding where ecology, systems thinking, and human ambition collide across light-years."
     },
@@ -42,6 +45,7 @@
       "category": "Sci-Fi & Cinema",
       "status": "All-Time Favorite",
       "year": "2014",
+      "mascot": "gargantua",
       "tags": ["Space Exploration", "Relativity", "Soundtrack"],
       "note": "A reminder that curiosity, science, and human connection are worth crossing event horizons for."
     },
@@ -53,6 +57,7 @@
       "category": "Sci-Fi & Cinema",
       "status": "Watching",
       "year": "2015",
+      "mascot": "rocinante",
       "tags": ["Orbital Mechanics", "Sci-Fi Series", "Space"],
       "note": "Grounded physics, lived-in spacecraft interfaces, and telemetry aesthetics that quietly inspired parts of this site."
     },
@@ -64,6 +69,7 @@
       "category": "Sci-Fi & Cinema",
       "status": "Completed",
       "year": "2016",
+      "mascot": "heptapod",
       "tags": ["First Contact", "Linguistics", "Minimalist Sci-Fi"],
       "note": "Quiet, minimalist, and deeply thoughtful—proof that sci-fi makes the strongest statement when it doesn't have to shout."
     }

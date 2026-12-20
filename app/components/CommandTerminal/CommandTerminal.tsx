@@ -300,21 +300,21 @@ export default function CommandTerminal({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-[10px] px-2 py-0.5 rounded-sm border border-white/15 text-white/60 hover:text-white hover:border-white/35 transition-colors"
+              className="cursor-pointer text-[10px] px-2 py-0.5 rounded-sm border border-white/20 text-white/75 hover:text-white hover:border-white/40 transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground"
             >
               ESC
             </button>
           </div>
 
           {/* Quick Command Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b border-white/10 bg-surface-deep/50">
-            <span className="text-[10px] text-white/45 mr-1">QUICK:</span>
+          <div className="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b border-border-subtle bg-surface-deep/50">
+            <span className="text-[10px] text-white/65 mr-1">QUICK:</span>
             {QUICK_COMMANDS.map((cmd) => (
               <button
                 key={cmd}
                 type="button"
                 onClick={() => executeCommand(cmd)}
-                className="text-[11px] px-2 py-0.5 rounded-sm border border-white/10 bg-white/4 text-white/75 hover:border-foreground/60 hover:text-foreground transition-colors"
+                className="cursor-pointer text-[11px] px-2 py-0.5 rounded-sm border border-border-subtle bg-white/4 text-white/80 hover:border-foreground/60 hover:text-foreground transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground"
               >
                 {cmd}
               </button>
@@ -374,7 +374,7 @@ export default function CommandTerminal({
             />
             <button
               type="submit"
-              className="text-[10px] px-2.5 py-1 rounded-sm bg-foreground text-space-deep font-bold hover:opacity-90 transition-opacity shrink-0"
+              className="cursor-pointer text-[10px] px-2.5 py-1 rounded-sm bg-foreground text-space-deep font-bold hover:opacity-90 transition-opacity shrink-0 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-white"
             >
               RUN
             </button>

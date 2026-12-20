@@ -1,4 +1,10 @@
 export type ExperiencePhase = "cimb-cipta" | "internship" | "university";
+export type ExperienceTrack = "professional" | "university";
+export type ExperienceSubCategory =
+  | "cimb-cipta"
+  | "bca-intern"
+  | "uni-research"
+  | "uni-teaching";
 
 export interface Period {
   start: string; // "YYYY-MM"
@@ -12,6 +18,9 @@ export interface ExperienceData {
   company: string;
   programGroup?: string;
   phase: ExperiencePhase;
+  track: ExperienceTrack;
+  subCategory: ExperienceSubCategory;
+  roleBadge: string;
   domainTags: string[];
   description: string;
   builtWith: string[];
@@ -67,6 +76,14 @@ export type ShelfStatus =
   | "All-Time Favorite"
   | "Watching"
   | "Completed";
+export type ShelfMascotId =
+  | "rocky"
+  | "trisolaris"
+  | "sandworm"
+  | "gargantua"
+  | "rocinante"
+  | "heptapod"
+  | "default";
 
 export interface ShelfItem {
   id: string;
@@ -76,6 +93,7 @@ export interface ShelfItem {
   category: ShelfCategory;
   status: ShelfStatus;
   year: string;
+  mascot?: ShelfMascotId;
   tags: string[];
   note: string;
 }
@@ -114,15 +132,14 @@ export interface ProfileData {
   coordinates: string;
   location: string;
   bio: {
-    introLead: string;
-    introHighlightOne: string;
-    introMiddle: string;
-    introHighlightTwo: string;
-    introEnd: string;
-    secondParagraphLead: string;
-    secondParagraphHighlight: string;
-    secondParagraphEnd: string;
-    thirdParagraph: string;
+    short: {
+      lead: string;
+      highlightOne: string;
+      middle: string;
+      highlightTwo: string;
+      end: string;
+    };
+    extended: string[];
   };
   focusOrbit: FocusOrbitCard[];
   stackGroups: StackGroup[];

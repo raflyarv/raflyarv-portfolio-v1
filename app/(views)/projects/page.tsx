@@ -56,25 +56,30 @@ export default function ProjectArchive() {
           </span>
         </p>
 
-        <div className="flex flex-wrap gap-2">
+        <div
+          role="group"
+          aria-label="Filter archived projects by category"
+          className="flex flex-wrap gap-2"
+        >
           {FILTERS.map((item) => {
             const isActive = filter === item;
             return (
               <button
                 key={item}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setFilter(item)}
-                className={`relative px-3 py-1 rounded-md text-xs border transition-colors ${
+                className={`cursor-pointer relative px-3 py-1 rounded-md text-xs border transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground ${
                   isActive
                     ? "text-space-deep border-foreground font-bold"
-                    : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-surface-deep/60"
+                    : "text-white/80 border-border-subtle hover:border-white/25 hover:text-white bg-surface-deep/65"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="archive-filter-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-md bg-foreground -z-10"
+                    className="absolute inset-0 rounded-md bg-foreground z-0"
                   />
                 )}
                 <span className="relative z-10">{item}</span>

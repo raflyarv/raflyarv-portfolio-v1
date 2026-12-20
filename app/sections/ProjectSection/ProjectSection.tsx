@@ -34,25 +34,30 @@ export default function ProjectSection() {
       <div className="px-6 lg:px-8">
         {/* Category Filter Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div className="flex flex-wrap gap-2">
+          <div
+            role="group"
+            aria-label="Filter featured projects by category"
+            className="flex flex-wrap gap-2"
+          >
             {FILTERS.map((filter) => {
               const isActive = selectedCategory === filter;
               return (
                 <button
                   key={filter}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => setSelectedCategory(filter)}
-                  className={`relative px-3 py-1 rounded-md text-xs border transition-colors ${
+                  className={`cursor-pointer relative px-3 py-1 rounded-md text-xs border transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground ${
                     isActive
                       ? "text-space-deep border-foreground font-bold"
-                      : "text-white/75 border-white/10 hover:border-white/25 hover:text-white bg-surface-deep/60"
+                      : "text-white/80 border-border-subtle hover:border-white/25 hover:text-white bg-surface-deep/65"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="project-filter-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-md bg-foreground -z-10"
+                      className="absolute inset-0 rounded-md bg-foreground z-0"
                     />
                   )}
                   <span className="relative z-10">{filter}</span>

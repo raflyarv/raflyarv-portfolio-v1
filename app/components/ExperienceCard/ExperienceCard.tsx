@@ -56,6 +56,7 @@ export default function ExperienceCard({
   onLeave,
 }: ExperienceProps) {
   const isCurrent = experience.period.end.toLowerCase() === "present";
+  const isPro = experience.track === "professional";
   const formattedPeriod = formatPeriod(
     experience.period.start,
     experience.period.end
@@ -63,14 +64,18 @@ export default function ExperienceCard({
 
   return (
     <motion.div
-      layout
+      layout="position"
       initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: isDimmed ? 0.45 : 1, y: 0 }}
+      animate={{ opacity: isDimmed ? 0.48 : 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.24 }}
       className={`relative w-full ${
-        isLinkedNext ? "mb-1" : "mb-4"
-      } flex flex-col lg:flex-row justify-between items-start lg:p-5 p-4 rounded-lg border border-transparent hover:border-white/10 transition-colors duration-200 backdrop-blur-md hover:bg-white/6 hover:shadow-lg`}
+        isLinkedNext ? "mb-1.5" : "mb-4"
+      } flex flex-col lg:flex-row justify-between items-start lg:p-5 p-4 rounded-lg border transition-colors duration-200 backdrop-blur-md ${
+        isPro
+          ? "border-border-subtle border-l-2 border-l-foreground/75 bg-surface-deep/65 hover:border-foreground/40 hover:bg-white/[0.06] hover:shadow-lg"
+          : "border-border-subtle border-l-2 border-l-purple-300/50 bg-surface-deep/45 hover:border-purple-300/40 hover:bg-white/[0.05] hover:shadow-md"
+      }`}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
     >
@@ -78,7 +83,7 @@ export default function ExperienceCard({
       {(isLinkedNext || isLinkedPrev) && (
         <div
           aria-hidden="true"
-          className="hidden lg:flex flex-col items-center absolute left-2 top-0 bottom-0 pointer-events-none"
+          className="hidden lg:flex flex-col items-center absolute left-2.5 top-0 bottom-0 pointer-events-none"
         >
           <div
             className={`w-px ${
@@ -89,7 +94,7 @@ export default function ExperienceCard({
             className={`w-2 h-2 rounded-full shrink-0 ${
               isCurrent
                 ? "bg-foreground ring-4 ring-foreground/20"
-                : "bg-foreground/60"
+                : "bg-foreground/65"
             }`}
           />
           <div
@@ -100,34 +105,48 @@ export default function ExperienceCard({
         </div>
       )}
 
-      {/* Period & Domain Telemetry */}
+      {/* Period & Track Telemetry */}
       <div
-        className={`w-full lg:w-[28%] shrink-0 mb-3 lg:mb-0 ${
-          isLinkedNext || isLinkedPrev ? "lg:pl-3" : ""
+        className={`w-full lg:w-[29%] shrink-0 mb-3 lg:mb-0 ${
+          isLinkedNext || isLinkedPrev ? "lg:pl-3.5" : ""
         }`}
       >
-        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xs bg-foreground text-space-deep text-[11px] font-bold">
+        <div
+          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xs text-[11px] font-bold ${
+            isPro
+              ? "bg-foreground text-space-deep"
+              : "bg-purple-300/20 text-purple-100 border border-purple-300/35"
+          }`}
+        >
           {isCurrent && (
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-space-deep opacity-60" />
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-space-deep opacity-60" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-space-deep" />
             </span>
           )}
           <span>{formattedPeriod}</span>
         </div>
 
+        <p
+          className={`mt-2 text-[10px] tracking-wider uppercase font-semibold ${
+            isPro ? "text-foreground/85" : "text-purple-200/85"
+          }`}
+        >
+          {isPro ? "PRO" : "UNI"} · {experience.roleBadge}
+        </p>
+
         {experience.programGroup && (
-          <p className="mt-2 text-[10px] tracking-wider uppercase text-foreground/80">
+          <p className="mt-1 text-[10px] tracking-wide text-white/70">
             {isCurrent ? "↑ Continuation · CIPTA" : "Foundation · CIPTA"}
           </p>
         )}
 
-        {experience.domainTags && experience.domainTags.length > 0 && (
+        {experience.domainTags.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {experience.domainTags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] px-1.5 py-0.5 rounded-sm border border-white/10 text-white/60 bg-space-deep/40"
+                className="text-[10px] px-1.5 py-0.5 rounded-sm border border-border-subtle text-white/75 bg-space-deep/55"
               >
                 {tag}
               </span>
@@ -137,21 +156,29 @@ export default function ExperienceCard({
       </div>
 
       {/* Role Details */}
-      <div className="lg:w-[70%]">
+      <div className="lg:w-[69%]">
         <div className="flex items-start flex-wrap">
           <h3 className="mb-1.5 text-base lg:text-lg font-sans font-bold text-white leading-snug">
             {experience.position}{" "}
-            <span className="inline-flex group/link relative text-foreground">
+            <span
+              className={`inline-flex group/link relative ${
+                isPro ? "text-foreground" : "text-purple-200"
+              }`}
+            >
               {experience.companyWebsite ? (
                 <Link
-                  className="inline-flex items-center relative"
+                  className="inline-flex items-center relative focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground rounded-xs"
                   href={experience.companyWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   @ {experience.company}
-                  <span className="absolute bottom-0 left-0 h-0.5 bg-foreground w-0 transition-all duration-300 group-hover/link:w-full" />
-                  <ArrowUpRightIcon className="size-4 ml-0.5 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform duration-200" />
+                  <span
+                    className={`absolute bottom-0 left-0 h-0.5 w-0 transition-all duration-300 group-hover/link:w-full ${
+                      isPro ? "bg-foreground" : "bg-purple-200"
+                    }`}
+                  />
+                  <ArrowUpRightIcon className="size-4 ml-0.5 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform duration-200 motion-reduce:transition-none" />
                 </Link>
               ) : (
                 <span>@ {experience.company}</span>
@@ -168,7 +195,7 @@ export default function ExperienceCard({
           {experience.builtWith.map((tech) => (
             <span
               key={tech}
-              className="bg-surface-deep/90 border border-white/10 text-white/85 px-2.5 py-1 rounded-md text-[11px] font-mono"
+              className="bg-surface-deep/90 border border-border-subtle text-white/85 px-2.5 py-1 rounded-md text-[11px] font-mono"
             >
               {tech}
             </span>

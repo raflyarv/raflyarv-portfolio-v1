@@ -65,7 +65,7 @@ export default function ARVModalDialog({
           <div className="flex pt-1">
             <button
               type="button"
-              className="font-sans inline-flex items-center gap-2 rounded-md bg-surface-deep border border-white/15 py-1.5 px-4 text-sm font-semibold text-white focus:outline-hidden hover:bg-foreground hover:text-space-deep hover:border-foreground transition-all duration-200"
+              className="cursor-pointer font-sans inline-flex items-center gap-2 rounded-md bg-surface-deep border border-white/20 py-1.5 px-4 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground hover:bg-foreground hover:text-space-deep hover:border-foreground transition-all duration-200"
               onClick={() => setIsOpen(false)}
             >
               Alrighty!

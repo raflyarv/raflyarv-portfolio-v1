@@ -9,6 +9,8 @@ import InformationPoints from "./InformationPoints";
 import StarfieldCanvas from "./StarfieldCanvas";
 import HtmlTag from "./HtmlTag";
 import CommandTerminal from "./CommandTerminal";
+import MotionProvider from "./MotionProvider";
+import ShelfMascot from "./ShelfMascot";
 
 import NavigationBar from "./_common/NavigationBar";
 
@@ -25,4 +27,6 @@ export {
   StarfieldCanvas,
   HtmlTag,
   CommandTerminal,
+  MotionProvider,
+  ShelfMascot,
 };
