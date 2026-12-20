@@ -16,9 +16,9 @@
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "framer-motion": "^12.4.3",
-    "next": "15.5.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "next": "^15.5.31",
+    "react": "^19.0.9",
+    "react-dom": "^19.0.9",
     "react-masonry": "^1.0.7",
     "react-responsive-masonry": "^2.7.1"
   },
@@ -30,7 +30,7 @@
     "@types/react-dom": "^19",
     "@types/react-responsive-masonry": "^2.6.0",
     "eslint": "^9",
-    "eslint-config-next": "15.1.7",
+    "eslint-config-next": "^15.5.31",
     "postcss": "^8",
     "tailwindcss": "^4.3.5",
     "typescript": "^5"
