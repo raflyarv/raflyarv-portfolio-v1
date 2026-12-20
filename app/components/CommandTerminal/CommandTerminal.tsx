@@ -280,18 +280,18 @@ export default function CommandTerminal({
     >
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-[#1a1226]/80 backdrop-blur-sm transition-opacity data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150"
+        className="fixed inset-0 bg-space-deep/85 backdrop-blur-xs transition-opacity data-closed:opacity-0 data-enter:duration-200 data-leave:duration-150"
       />
       <div className="fixed inset-0 flex w-screen items-center justify-center p-4">
         <DialogPanel
           transition
-          className="w-full max-w-2xl overflow-hidden rounded-lg border border-[--foreground]/45 bg-[--space-deep]/95 shadow-2xl backdrop-blur-xl transition-all data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150"
+          className="w-full max-w-2xl overflow-hidden rounded-lg border border-foreground/45 bg-space-deep/95 shadow-2xl backdrop-blur-xl transition-all data-closed:scale-95 data-closed:opacity-0 data-enter:duration-200 data-leave:duration-150"
         >
           {/* Terminal Title Bar */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[--darkerBackground]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-surface-deep">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[--foreground]/90" />
+              <span className="h-2.5 w-2.5 rounded-full bg-foreground/90" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
               <DialogTitle className="ml-2 text-xs text-white/80 font-mono">
                 raflyarv@orbit:~
@@ -300,21 +300,21 @@ export default function CommandTerminal({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-[10px] px-2 py-0.5 rounded border border-white/15 text-white/60 hover:text-white hover:border-white/35 transition-colors"
+              className="text-[10px] px-2 py-0.5 rounded-sm border border-white/15 text-white/60 hover:text-white hover:border-white/35 transition-colors"
             >
               ESC
             </button>
           </div>
 
           {/* Quick Command Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b border-white/10 bg-[--darkerBackground]/50">
+          <div className="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b border-white/10 bg-surface-deep/50">
             <span className="text-[10px] text-white/45 mr-1">QUICK:</span>
             {QUICK_COMMANDS.map((cmd) => (
               <button
                 key={cmd}
                 type="button"
                 onClick={() => executeCommand(cmd)}
-                className="text-[11px] px-2 py-0.5 rounded border border-white/10 bg-white/[0.04] text-white/75 hover:border-[--foreground]/60 hover:text-[--foreground] transition-colors"
+                className="text-[11px] px-2 py-0.5 rounded-sm border border-white/10 bg-white/4 text-white/75 hover:border-foreground/60 hover:text-foreground transition-colors"
               >
                 {cmd}
               </button>
@@ -333,7 +333,7 @@ export default function CommandTerminal({
             ) : (
               entries.map((entry) => (
                 <div key={entry.id} className="space-y-1">
-                  <p className="text-[--foreground]">
+                  <p className="text-foreground">
                     <span className="text-white/45">raflyarv@orbit:~$ </span>
                     {entry.command}
                   </p>
@@ -357,9 +357,9 @@ export default function CommandTerminal({
           {/* Command Input */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 px-4 py-3 border-t border-white/10 bg-[--darkerBackground]/80"
+            className="flex items-center gap-2 px-4 py-3 border-t border-white/10 bg-surface-deep/80"
           >
-            <span className="text-xs text-[--foreground] shrink-0">
+            <span className="text-xs text-foreground shrink-0">
               raflyarv@orbit:~$
             </span>
             <input
@@ -370,11 +370,11 @@ export default function CommandTerminal({
               onKeyDown={handleKeyDown}
               placeholder='type "help", "mission", "books", or "goto shelf"...'
               aria-label="Terminal command input"
-              className="w-full bg-transparent text-xs text-white placeholder:text-white/35 focus:outline-none"
+              className="w-full bg-transparent text-xs text-white placeholder:text-white/35 focus:outline-hidden"
             />
             <button
               type="submit"
-              className="text-[10px] px-2.5 py-1 rounded bg-[--foreground] text-[--space-deep] font-bold hover:opacity-90 transition-opacity shrink-0"
+              className="text-[10px] px-2.5 py-1 rounded-sm bg-foreground text-space-deep font-bold hover:opacity-90 transition-opacity shrink-0"
             >
               RUN
             </button>

@@ -34,7 +34,7 @@ const InformationPoints = ({ section }: SectionDataProps) => {
         return (
           <div key={i}>
             <button
-              className="w-fit flex items-center gap-x-2 bg-[--foreground] text-[--background] px-5 py-1 mb-3 transform transition-transform duration-500 ease-in-out"
+              className="w-fit flex items-center gap-x-2 bg-foreground text-background px-5 py-1 mb-3 transform transition-transform duration-500 ease-in-out"
               onClick={() => openCloseAccordion(sect.id)}
             >
               <p className="font-semibold text-sm">
@@ -56,7 +56,7 @@ const InformationPoints = ({ section }: SectionDataProps) => {
             <ol
               className={`flex flex-col ${
                 inter.className
-              } text-[--background] font-semibold gap-y-2 ${
+              } text-background font-semibold gap-y-2 ${
                 accordionIndex === sect.id && accordionIndex !== null
                   ? "max-h-auto opacity-100"
                   : "max-h-0 opacity-0"
@@ -65,7 +65,7 @@ const InformationPoints = ({ section }: SectionDataProps) => {
               {sect.contents.map((desc, i) => {
                 return (
                   <li key={i} className="flex items-center gap-x-3">
-                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[--foreground] font-bold">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground font-bold">
                       {i + 1}
                     </span>
                     {desc}

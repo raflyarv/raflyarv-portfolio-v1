@@ -138,7 +138,7 @@ const VerticalSnapCarousel: FC<VerticalSnapCarouselProps> = ({ items }) => {
         {displayItems.map((item, i) => (
           <div
             key={`${item.src}-${i}`}
-            className="w-full flex-shrink-0 snap-center relative"
+            className="w-full shrink-0 snap-center relative"
             style={{ height: `${itemHeight}px` }}
           >
             <div

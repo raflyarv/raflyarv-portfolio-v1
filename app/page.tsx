@@ -99,11 +99,11 @@ export default function Home() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 rounded-full border border-[--foreground]/35 bg-[--darkerBackground]/80 backdrop-blur-md text-[10px] tracking-wider text-white/85"
+            className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 rounded-full border border-foreground/35 bg-surface-deep/80 backdrop-blur-md text-[10px] tracking-wider text-white/85"
           >
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[--foreground] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[--foreground]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-foreground" />
             </span>
             <span className="truncate">{profile.statusBadge}</span>
           </motion.div>
@@ -111,7 +111,7 @@ export default function Home() {
           {/* Signature Scattered HTML Tag Greeting */}
           <p className="text-xs sm:text-sm mb-2">
             <HtmlTag name="h1" />{" "}
-            <span className="text-[--foreground]">{profile.greeting}</span>{" "}
+            <span className="text-foreground">{profile.greeting}</span>{" "}
             <HtmlTag name="h1" closing />
           </p>
 
@@ -135,7 +135,7 @@ export default function Home() {
           </div>
 
           {/* Role Statement */}
-          <p className="text-sm text-[--foreground] font-medium mb-1">
+          <p className="text-sm text-foreground font-medium mb-1">
             {profile.roleHeadline}
           </p>
           <p className="text-xs font-sans text-white/65 mb-7 leading-relaxed">
@@ -157,14 +157,14 @@ export default function Home() {
                       }}
                       className={`group flex items-center gap-3 text-xs font-bold transition-all duration-200 ${
                         isActive
-                          ? "text-[--foreground] translate-x-1"
+                          ? "text-foreground translate-x-1"
                           : "text-white/65 hover:text-white"
                       }`}
                     >
                       <span
                         className={`h-px transition-all duration-300 ${
                           isActive
-                            ? "w-10 bg-[--foreground]"
+                            ? "w-10 bg-foreground"
                             : "w-4 bg-white/30 group-hover:w-7 group-hover:bg-white/70"
                         }`}
                       />
@@ -187,13 +187,13 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setIsTerminalOpen(true)}
-            className="group w-full sm:w-auto lg:w-full flex items-center justify-between gap-3 px-3.5 py-2.5 mb-7 rounded-md border border-white/15 bg-[--darkerBackground]/75 hover:border-[--foreground]/65 hover:bg-white/[0.06] backdrop-blur-md transition-all duration-200 text-left"
+            className="group w-full sm:w-auto lg:w-full flex items-center justify-between gap-3 px-3.5 py-2.5 mb-7 rounded-md border border-white/15 bg-surface-deep/75 hover:border-foreground/65 hover:bg-white/6 backdrop-blur-md transition-all duration-200 text-left"
           >
-            <span className="flex items-center gap-2 text-xs text-white/85 group-hover:text-[--foreground] transition-colors">
-              <CommandLineIcon className="size-4 text-[--foreground]" />
+            <span className="flex items-center gap-2 text-xs text-white/85 group-hover:text-foreground transition-colors">
+              <CommandLineIcon className="size-4 text-foreground" />
               <span>open terminal</span>
             </span>
-            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-[--space-deep] border border-white/15 text-white/60 group-hover:text-white">
+            <kbd className="text-[10px] px-1.5 py-0.5 rounded-sm bg-space-deep border border-white/15 text-white/60 group-hover:text-white">
               Ctrl K
             </kbd>
           </button>
@@ -226,7 +226,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setIsArvOpen(true)}
-              className="hover:text-[--foreground] transition-colors"
+              className="hover:text-foreground transition-colors"
             >
               [sig::ARV]
             </button>
@@ -268,7 +268,7 @@ export default function Home() {
         type="button"
         onClick={() => setIsTerminalOpen(true)}
         aria-label="Open interactive terminal"
-        className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border border-[--foreground]/60 bg-[--space-deep]/90 text-[--foreground] shadow-xl backdrop-blur-md text-xs font-bold"
+        className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border border-foreground/60 bg-space-deep/90 text-foreground shadow-xl backdrop-blur-md text-xs font-bold"
       >
         <CommandLineIcon className="size-4" />
         <span>CLI</span>
